@@ -1,7 +1,7 @@
 ---
 import PageLayout from '../../../layouts/PageLayout.astro';
 import BookHero from '~/components/BookHero.astro';
-import ExerciseGallery from '~/components/ExerciseGallery.astro';
+import EditionPicker from '~/components/EditionPicker.astro';
 import LabTools from '~/components/LabTools.astro';
 import RatingShare from '~/components/widgets/RatingShare.astro';
 import FacebookComments from '~/components/FacebookComments.astro';
@@ -10,14 +10,15 @@ import BookSchema from '../../../components/BookSchema.astro';
 import GdzTracker from '../../../components/GdzTracker.astro';
 
 import coverImage from '../../../assets/images/covers/4-matem-lystopad-1-gdz.webp';
-import { meta, sections, exercisesCount } from '~/data/lystopad-matematyka-4-ch1';
+import cover2021 from '../../../assets/images/covers/4-mat-lystopad-2021-gdz-ch1.webp';
+import { meta, sections, sections2021, exercisesCount } from '~/data/lystopad-matematyka-4-ch1';
 
+// Два видання на одній адресі (вибір — EditionPicker): 2026 і 2021. Дані — scripts/gdz/gen_lystopad_mat4.py.
 const title = 'ГДЗ математика 4 клас — Листопад 1 частина';
 const author = meta.author;
-const year = meta.year;
 const subject = 'Математика';
 const description =
-  "Повне ГДЗ до підручника «Математика, 4 клас, частина 1» Наталії Листопад (2026). Усі завдання за темами — письмове множення і ділення, нумерація в межах мільйона, величини, площа — з докладними поясненнями й розв'язками, за навчальною програмою.";
+  "Повне ГДЗ до підручника «Математика, 4 клас, частина 1» Наталії Листопад — для видання 2026 року і для видання 2021 року. Письмове множення і ділення, нумерація в межах мільйона, величини, додавання і віднімання багатоцифрових чисел — з докладними поясненнями й розв'язками.";
 const typegdz = 'ГДЗ';
 
 const pageSeoProps = {
@@ -33,14 +34,31 @@ const pageSeoProps = {
   twitter: { card: 'summary_large_image' },
 };
 
-const galleryBasePath = '/images/4-klas/gdz-matematyka-lystopad-ch1';
+const editions = [
+  {
+    key: '2026',
+    label: 'Видання 2026 року',
+    note: 'жовта обкладинка',
+    cover: coverImage,
+    base: '/images/4-klas/gdz-matematyka-lystopad-ch1',
+    sections,
+  },
+  {
+    key: '2021',
+    label: 'Видання 2021 року',
+    note: 'біла обкладинка',
+    cover: cover2021,
+    base: '/images/4-klas/gdz-matematyka-lystopad-ch1/2021',
+    sections: sections2021,
+  },
+];
 ---
 
 <PageLayout metadata={pageSeoProps}>
   <BookSchema
     title={title}
     author={author}
-    year={year}
+    year={meta.year}
     description={description}
     coverImage={coverImage}
     pageTitle={pageSeoProps.title}
@@ -52,7 +70,7 @@ const galleryBasePath = '/images/4-klas/gdz-matematyka-lystopad-ch1';
     <BookHero
       title={title}
       author={author}
-      year={year}
+      year="2026 і 2021"
       typegdz={typegdz}
       img={coverImage}
       alt={`${title} обкладинка`}
@@ -61,11 +79,12 @@ const galleryBasePath = '/images/4-klas/gdz-matematyka-lystopad-ch1';
       city={meta.city}
       program={meta.program}
       count={exercisesCount}
+      countLabel="Вправ (2026)"
       updatedAt={meta.updatedAt}
       grif={meta.grif}
     />
 
-    <ExerciseGallery id="gallery2" base={galleryBasePath} sections={sections} />
+    <EditionPicker id="gallery2" editions={editions} />
   </main>
 
   <div class="flex flex-wrap justify-center gap-3 my-5">

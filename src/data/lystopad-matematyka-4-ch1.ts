@@ -1,6 +1,8 @@
-// Дані книги «Математика, 4 клас» — Наталія Листопад (НУШ, УОВЦ «Оріон», Київ, 2026). Частина 1 (1..725).
-// Розділи — зміст.html фінального видання; теми розділів 1 і 3 — з друкованого Змісту, розділ 2 — сотнями.
-// Згенеровано scripts/gdz/gen_lystopad_mat4.py. Сверено: 0 missing / 0 extra / 0 dup vs 725 файлів.
+// Дані книги «Математика, 4 клас, частина 1» — Наталія Листопад. ДВА видання на одній сторінці (EditionPicker).
+// 2026 (НУШ, УОВЦ «Оріон», Київ), 1..725: розділи — зміст.html фінального видання; теми розділів 1 і 3 —
+//   з друкованого Змісту, розділ 2 — сотнями. Картинки N.webp у корені папки. Сверено: 0/0/0 vs 725 файлів.
+// 2021: 1..726, як на старій сторінці, картинки в підпапці 2021/. Сверено: 0/0/0 vs 726 файлів.
+// Згенеровано scripts/gdz/gen_lystopad_mat4.py.
 
 export const meta = {
   author: 'Наталія Листопад',
@@ -10,6 +12,12 @@ export const meta = {
   program: 'НУШ',
   grif: 'Рекомендовано Міністерством освіти і науки України (наказ МОН від 27.01.2026 № 111)',
   updatedAt: '2026-12-06',
+};
+
+export const meta2021 = {
+  author: 'Наталія Листопад',
+  year: 2021,
+  program: 'НУШ',
 };
 
 export type ExItem = number | string | { file: string; label: string };
@@ -76,4 +84,23 @@ export const sections: Section[] = [
   },
 ];
 
+export const sections2021: Section[] = [
+  {
+    rozdil: 'Математика 4 клас, частина 1 (видання 2021 року)',
+    paragraphs: [
+    { title: '', topics: [
+      { title: 'Вправи 1–100', numbers: [...range(1, 100)] },
+      { title: 'Вправи 101–200', numbers: [...range(101, 200)] },
+      { title: 'Вправи 201–300', numbers: [...range(201, 300)] },
+      { title: 'Вправи 301–400', numbers: [...range(301, 400)] },
+      { title: 'Вправи 401–500', numbers: [...range(401, 500)] },
+      { title: 'Вправи 501–600', numbers: [...range(501, 600)] },
+      { title: 'Вправи 601–700', numbers: [...range(601, 700)] },
+      { title: 'Вправи 701–726', numbers: [...range(701, 726)] },
+    ] },
+    ],
+  },
+];
+
 export const exercisesCount = countOf(sections);
+export const exercisesCount2021 = countOf(sections2021);
