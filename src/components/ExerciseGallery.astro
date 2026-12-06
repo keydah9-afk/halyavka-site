@@ -33,12 +33,14 @@ export interface Props {
   // першої. Клік перехоплює скрипт, для відвідувача нічого не змінюється. Тест з 11.10.2026
   // на чотирьох хабах (журнал — ~/Developer/semrush/ПИЛОТ-ССЫЛКИ-сен2026.md).
   crawlLinks?: boolean;
+  // false — без власних рекламних слотів: їх ставить обгортка (EditionPicker — два видання на сторінці).
+  ads?: boolean;
 }
 
-const { id, base, sections, povtorennya, noun = 'Вправа', altWord = 'до вправи', crawlLinks = false } = Astro.props;
+const { id, base, sections, povtorennya, noun = 'Вправа', altWord = 'до вправи', crawlLinks = false, ads: adsProp = true } = Astro.props;
 
 // Реклама: над кнопками і під переглядачем — крім заморожених хабів (src/utils/ads.ts).
-const ads = adsAllowed(Astro.url.pathname);
+const ads = adsProp && adsAllowed(Astro.url.pathname);
 
 // Кожен елемент numbers — або число/рядок (підпис = ім'я файлу), або пара
 // { file, label } для картинок зі складним ім'ям (напр. z-d-s-1-vprava-1 з підписом «1»).
