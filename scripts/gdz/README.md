@@ -19,6 +19,7 @@
 | `gen_onatii5.py` | `файлы/укр мова 5 клас Онатій/зміст.html` (уроки — з нього) | `src/data/onatii-ukr-mova-5.ts` (465) |
 | `gen_lystopad_mat4.py` | `файлы/математика 4 клас Листопад частина 1` і `2` | `src/data/lystopad-matematyka-4-ch1.ts` (725), `-ch2.ts` (2026: 709 + 2021: 528) |
 | `gen_ponomareva_ukr4.py` | `файлы/укр. мова 4 клас Пономарьова частина 1/зміст.html` | `src/data/ponomareva-ukr-mova-4.ts` (2026 ч.1: 120 стор. + 2021: 154) |
+| `gen_skvortsova_zaika_mat4.py` | `файлы/математика 4 клас Скворцова частина 1`, `…/Заїка частина 1` + розділи з PDF | `src/data/skvortsova-matematyka-4-ch1.ts` (2026: 137 стор. + 2021: 125), `zaika-matematyka-4-ch1.ts` (2026: 731 + 2021: 718) |
 
 Шляхи до зміста і до `public` зашиті константами вгорі кожного скрипта.
 Запуск: `python3 scripts/gdz/gen_geom8.py` — скрипт друкує звірку і перезаписує data-файл.
