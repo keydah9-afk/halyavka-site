@@ -14,6 +14,10 @@
 #   Розділи 6–15 — заголовки сторінок PDF (у підручнику розділ 12 надруковано як «Розділ 6» — виправлено).
 #   2021: кнопки 1..648 старої сторінки (ImageGallery, коміт 6a73509) + mmu-1..10 («Мої математичні
 #   успіхи», раніше не показувались) — щоб звірка 2021 теж була 0/0/0.
+# Скворцова ч.2 (16.12.2026) — так само, дві адреси: …-skvortsova-ch2/ (2026) і …-skvortsova-ch2-2021/.
+#   2026: 134 сторінки = 150 картинок (16 сторінок розбиті на -1/-2 → «7а», «7б»); розділи 5–8 — div.part
+#   зміст.html = заголовки PDF; с. 44, 83, 125, 139 — навчальні проєкти, картинок немає. Гриф з PDF: № 1164.
+#   2021: 125 сторінок старої сторінки (ImageGallery, коміт 257ce2e).
 import sys, os, re, subprocess
 sys.path.insert(0, os.path.dirname(__file__))
 from zmist_lib import SAVE, REPO, parse, check, meta_ts, sections_ts, flat_ids, TYPES
@@ -195,8 +199,49 @@ def zaika_ch2():
         'updatedAt': '2026-12-16'}, zai2, zai2_21, n)
 
 
-BOOKS = {'skvortsova': skvortsova, 'zaika-ch1': zaika_ch1, 'zaika-ch2': zaika_ch2}
-# Запуск: без аргументів — усі три книги; або назви: python3 gen_skvortsova_zaika_mat4.py zaika-ch2
+# ---------- Скворцова ч.2 ----------
+def skvortsova_ch2():
+    SKV2 = SAVE + '/математика 4 клас Скворцова частина 2'
+    if not os.path.isdir(SKV2):
+        SKV2 = SAVE + '/готово/математика 4 клас Скворцова частина 2'
+    real = {f[:-5] for f in os.listdir(SKV2 + '/фото') if f.endswith('.webp') and not f.startswith('._')}
+    assert not [r for r in real if re.fullmatch(r'storinka-\d+-[3-9]', r)], 'є частини -3 і далі — потрібна буква «в»'
+    less = []
+    for t, xs in lessons(SKV2 + '/зміст.html', lambda x: x):
+        ys = []
+        for x in xs:
+            ys += [x] if x in real else sorted(r for r in real if r.startswith(x + '-'))
+        less.append((t, [skv_item(y) for y in ys]))
+    page = lambda it: it if isinstance(it, int) else int(it[0].split('-')[0])
+    # розділи — div.part у зміст.html = заголовки «РОЗДІЛ N» у PDF (с. 4, 45, 84, 126); нумерація продовжує ч.1
+    skv2 = group(less, [
+        ('Розділ 5. Множимо і ділимо багатоцифрове число на одноцифрове', 4),
+        ('Розділ 6. Вивчаємо письмове множення і ділення на двоцифрове та трицифрове числа', 45),
+        ('Розділ 7. Знаходимо площі фігур. Вивчаємо дроби', 84),
+        ('Розділ 8. Вимірюємо час. Узагальнюємо вивчене в 4 класі', 126),
+    ], lambda t, items: page(items[0]))
+    assert len(skv2) == 4, 'порожній розділ'
+    pages = sorted({page(x) for _, ts in skv2 for _, xs in ts for x in xs})
+    assert sorted(set(range(4, 142)) - set(pages)) == [44, 83, 125, 139], 'інші пропуски сторінок'  # 4 навчальні проєкти
+    n = check(flat_ids(skv2), IMG + 'skvortsova-ch2/2026', 'Скворцова ч.2 (2026)')
+    old = old_list('skvortsova', 'ch2', '257ce2e')
+    skv2_21 = [('Математика 4 клас, частина 2 (видання 2021 року)', chunks(old, 42, 'Сторінки'))]
+    n21 = check(flat_ids(skv2_21), IMG + 'skvortsova-ch2', 'Скворцова ч.2 (2021)')
+    write(REPO + '/src/data/skvortsova-matematyka-4-ch2.ts', [
+        '// Дані книги «Математика, 4 клас, частина 2» — Світлана Скворцова, Оксана Онопрієнко. ДВА видання на двох адресах.',
+        f'// 2026 (Ранок): посторінково, сторінок {len(pages)}; розбиті на дві картинки — з підписами «7а», «7б»,',
+        '//   уроки — зміст.html, розділи 5–8 — заголовки PDF. Сторінок 44, 83, 125, 139 (навчальні проєкти) немає.',
+        f'//   Картинки в 2026/. Сверено: 0/0/0 vs {n} файлів.',
+        f'// 2021: {len(old)} сторінок старої сторінки (ImageGallery, коміт 257ce2e), картинки N.webp у корені.',
+        f'//   Сверено: 0/0/0 vs {n21} файлів.',
+        '// Згенеровано scripts/gdz/gen_skvortsova_zaika_mat4.py skvortsova-ch2.',
+    ], {'author': 'Світлана Скворцова, Оксана Онопрієнко', 'publisher': 'Ранок', 'city': 'Київ • Харків', 'year': 2026,
+        'program': 'НУШ', 'grif': 'Рекомендовано Міністерством освіти і науки України (наказ МОН від 20.08.2025 № 1164)',
+        'updatedAt': '2026-12-16'}, skv2, skv2_21, n)
+
+
+BOOKS = {'skvortsova': skvortsova, 'zaika-ch1': zaika_ch1, 'zaika-ch2': zaika_ch2, 'skvortsova-ch2': skvortsova_ch2}
+# Запуск: без аргументів — усі книги; або назви: python3 gen_skvortsova_zaika_mat4.py skvortsova-ch2
 # (зміст ч.1 Заїки/Скворцової вже може лежати не там — тоді запускати лише потрібну книгу).
 for b in sys.argv[1:] or BOOKS:
     BOOKS[b]()
