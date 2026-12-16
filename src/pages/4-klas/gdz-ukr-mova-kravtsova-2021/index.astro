@@ -1,0 +1,27 @@
+---
+import EditionBookPage from '~/components/EditionBookPage.astro';
+import coverNew from '../../../assets/images/covers/4-ukr-mova-kravtsova-2026-gdz.webp';
+import cover2021 from '../../../assets/images/covers/4-ukr-mova-kravtsova-2021-gdz.webp';
+import { meta, meta2021, sections2021, exercisesCount2021 } from '~/data/kravtsova-ukr-mova-4';
+
+// Видання 2021. Інше видання — /4-klas/gdz-ukr-mova-kravtsova/ (дві адреси з 16.12.2026, плашка EditionSwitch).
+// Кнопки — вправи старої сторінки (ImageGallery), тож старі посилання #N працюють тут.
+---
+
+<EditionBookPage
+  title="ГДЗ українська мова 4 клас — Кравцова (видання 2021)"
+  description="ГДЗ до підручника «Українська мова та читання, 4 клас, частина 1» Надії Кравцової, Ольги Придаток і Валентини Романової, видання 2021 року. Усі вправи з докладним поясненням і розв'язками, складені відповідно до навчальної програми НУШ."
+  subject="Українська мова"
+  author={meta2021.author}
+  year={meta2021.year}
+  publisher={meta.publisher}
+  city={meta.city}
+  program={meta2021.program}
+  updatedAt={meta.updatedAt}
+  cover={cover2021}
+  base="/images/4-klas/gdz-ukr-mova-kravtsova"
+  sections={sections2021}
+  count={exercisesCount2021}
+  current={{ label: 'Видання 2021 року', note: '«Українська мова та читання», частина 1', cover: cover2021, href: '/4-klas/gdz-ukr-mova-kravtsova-2021/' }}
+  other={{ label: 'Видання 2025 року', note: '«Українська мова», автори Кравцова й Савчук', cover: coverNew, href: '/4-klas/gdz-ukr-mova-kravtsova/' }}
+/>

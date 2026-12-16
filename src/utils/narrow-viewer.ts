@@ -28,8 +28,10 @@ export const NARROW_VIEWER_BASES = new Set<string>([
   '/images/4-klas/gdz-matematyka-logachevska-ch2',
   '/images/4-klas/gdz-ukr-mova-bolshakova-ch1/2026',
   '/images/4-klas/gdz-ukr-mova-bolshakova-ch2/2026',
+  '/images/4-klas/gdz-ukr-mova-kravtsova/2026',
   // Большакова 2021 (корінь папки) НЕ вносити: набраний текст ~16 px у натуральну величину, до 880 px
   // завширшки — переглядач картинки не розтягує, звуження лише зменшило б шрифт.
+  // Кравцова 2021 (корінь папки) теж НЕ вносити: дрібні скріншоти тексту 290–730 px, показуються в натуральну величину.
   '/images/5-klas/gdz-matematyka-ister',
   '/images/5-klas/gdz-matematyka-merzlyak',
   '/images/5-klas/gdz-matematyka-tarasenkova',
