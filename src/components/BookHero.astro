@@ -22,9 +22,11 @@ export interface Props {
   countLabel?: string;
   updatedAt?: string;
   grif?: string;
+  /** Частини книги: поточна — без href. Рядок «Частина» з’являється, лише якщо частин більше однієї. */
+  parts?: { label: string; href?: string }[];
 }
 
-const { title, author, year, typegdz, img, alt, description, publisher, city, program, count, countLabel = 'Вправ', updatedAt, grif } =
+const { title, author, year, typegdz, img, alt, description, publisher, city, program, count, countLabel = 'Вправ', updatedAt, grif, parts } =
   Astro.props;
 
 const fmt = (iso?: string) => {
@@ -45,6 +47,20 @@ const updated = fmt(updatedAt);
       <div><dt>Автор</dt><dd>{author}</dd></div>
       {publisher && <div><dt>Видавництво</dt><dd>«{publisher}»{city ? `, ${city}` : ''}</dd></div>}
       <div><dt>Рік</dt><dd>{year}</dd></div>
+      {parts && parts.length > 1 && (
+        <div class="bh__parts-row">
+          <dt>Частина</dt>
+          <dd class="bh__parts">
+            {parts.map((x) =>
+              x.href ? (
+                <a href={x.href} class="bh__part">{x.label}</a>
+              ) : (
+                <span class="bh__part bh__part--cur" aria-current="page">{x.label}</span>
+              ),
+            )}
+          </dd>
+        </div>
+      )}
       {program && <div><dt>Програма</dt><dd>{program}</dd></div>}
       <div><dt>Тип</dt><dd>{typegdz}</dd></div>
       {count && <div><dt>{countLabel}</dt><dd>{count}</dd></div>}
@@ -93,6 +109,22 @@ const updated = fmt(updatedAt);
   .bh__facts > div { display: flex; gap: 0.45rem; align-items: baseline; font-size: 0.85rem; line-height: 1.25; }
   .bh__facts dt { flex: none; color: #6c757d; min-width: 90px; }
   .bh__facts dd { margin: 0; color: #003049; font-weight: 600; }
+  .bh__facts > .bh__parts-row { align-items: center; }
+  .bh__parts { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .bh__part {
+    display: inline-block;
+    padding: 0.12rem 0.55rem;
+    border: 2px solid #c1121f;
+    border-radius: 999px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #c1121f;
+    background: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  a.bh__part:hover { background: #c1121f; color: #fff; }
+  .bh__part--cur { background: #c1121f; color: #fff; }
   .bh__desc { margin: 0.8rem 0 0; font-size: 0.9rem; color: #46424b; line-height: 1.45; }
   .bh__grif { margin: 0.5rem 0 0; font-size: 0.78rem; color: #6c757d; font-style: italic; }
 
@@ -112,4 +144,7 @@ const updated = fmt(updatedAt);
   :global(.dark) .bh__facts dd { color: #fdf0d5; }
   :global(.dark) .bh__desc { color: #e6e6e6; }
   :global(.dark) .bh__grif { color: #9fb3c0; }
+  :global(.dark) .bh__part { background: transparent; color: #fdf0d5; }
+  :global(.dark) .bh__part--cur,
+  :global(.dark) a.bh__part:hover { background: #c1121f; color: #fff; }
 </style>

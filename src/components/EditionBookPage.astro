@@ -43,6 +43,16 @@ export interface Props {
 
 const p = Astro.props;
 
+// Перемикач частин у шапці (BookHero): номер частини береться з підписів prev/next («← 1 частина», «2 частина →»).
+const partNo = (l?: string) => Number(l?.match(/\d+/)?.[0]);
+const parts = p.prev || p.next
+  ? [
+      ...(p.prev ? [{ label: `${partNo(p.prev.label)} частина`, href: p.prev.href }] : []),
+      { label: `${p.prev ? partNo(p.prev.label) + 1 : partNo(p.next!.label) - 1} частина` },
+      ...(p.next ? [{ label: `${partNo(p.next.label)} частина`, href: p.next.href }] : []),
+    ]
+  : undefined;
+
 const pageSeoProps = {
   title: `${p.title} - Відповіді до підручника | halyavka.net`,
   shortTitle: p.title,
@@ -85,6 +95,7 @@ const pageSeoProps = {
       countLabel={p.countLabel}
       updatedAt={p.updatedAt}
       grif={p.grif}
+      parts={parts}
     />
 
     <EditionSwitch current={p.current} other={p.other} />
