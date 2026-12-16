@@ -9,6 +9,11 @@
 #   Теми = уроки (h2 зміст.html з «(с. N)»), розділи — друкований ЗМІСТ PDF (с. 4, 44, 66, 93, 115, 139).
 # 2021 — кнопки старих сторінок (ImageGallery) до 08.12.2026: Скворцова — 125 сторінок,
 #   Заїка — 1..718 (файли mmu-N на старій сторінці не показувались — і зараз ні).
+# Заїка ч.2 (16.12.2026) — та сама схема; дві адреси: …-zaika-ch2/ (2026) і …-zaika-ch2-2021/.
+#   2026: вправи 1..656 (вправи 622 у підручнику НЕМАЄ — нумерація стрибає 621 → 623) + uspikhy-1..8.
+#   Розділи 6–15 — заголовки сторінок PDF (у підручнику розділ 12 надруковано як «Розділ 6» — виправлено).
+#   2021: кнопки 1..648 старої сторінки (ImageGallery, коміт 6a73509) + mmu-1..10 («Мої математичні
+#   успіхи», раніше не показувались) — щоб звірка 2021 теж була 0/0/0.
 import sys, os, re, subprocess
 sys.path.insert(0, os.path.dirname(__file__))
 from zmist_lib import SAVE, REPO, parse, check, meta_ts, sections_ts, flat_ids, TYPES
@@ -16,8 +21,8 @@ from zmist_lib import SAVE, REPO, parse, check, meta_ts, sections_ts, flat_ids, 
 OLD_COMMIT = '494ff89'  # останній коміт зі старими сторінками
 
 
-def old_list(book):
-    src = subprocess.run(['git', '-C', REPO, 'show', f'{OLD_COMMIT}:src/pages/4-klas/gdz-matematyka-{book}-ch1/index.astro'],
+def old_list(book, part='ch1', commit=OLD_COMMIT):
+    src = subprocess.run(['git', '-C', REPO, 'show', f'{commit}:src/pages/4-klas/gdz-matematyka-{book}-{part}/index.astro'],
                          capture_output=True, text=True, check=True).stdout
     body = re.search(r'const images = \[(.*?)\];', src, re.S).group(1)
     return [int(x) for x in re.findall(r'\d+', body)]
@@ -55,45 +60,11 @@ def write(path, head, meta, secs, secs21, n26):
 GRIF = 'Рекомендовано Міністерством освіти і науки України (наказ МОН від 27.01.2026 № 111)'
 IMG = REPO + '/public/images/4-klas/gdz-matematyka-'
 
-# ---------- Скворцова ----------
+
 def skv_item(x):
     m = re.fullmatch(r'storinka-(\d+)(?:-(\d))?', x)
     assert m, x
     return int(m.group(1)) if not m.group(2) else (f'{m.group(1)}-{m.group(2)}', m.group(1) + 'аб'[int(m.group(2)) - 1])
-
-
-SKV = SAVE + '/математика 4 клас Скворцова частина 1'
-# у зміст.html розбиті сторінки записані як storinka-46 — розгортаємо на дві картинки
-zm_items = lessons(SKV + '/зміст.html', lambda x: x)
-real = {f[:-5] for f in os.listdir(SKV + '/фото') if f.endswith('.webp')}
-less = []
-for t, xs in zm_items:
-    ys = []
-    for x in xs:
-        ys += [x] if x in real else sorted(r for r in real if r.startswith(x + '-'))
-    less.append((t, [skv_item(y) for y in ys]))
-page = lambda it: it if isinstance(it, int) else int(it[0].split('-')[0])
-skv = group(less, [
-    ('Розділ 1. Узагальнюємо та систематизуємо вивчене в 3 класі', 4),
-    ('Розділ 2. Вивчаємо письмові прийоми множення і ділення', 28),
-    ('Розділ 3. Вивчаємо нумерацію багатоцифрових чисел', 76),
-    ('Розділ 4. Додаємо і віднімаємо багатоцифрові числа', 110),
-    ('Геометричні фігури', 136),
-], lambda t, items: page(items[0]))
-n = check(flat_ids(skv), IMG + 'skvortsova-ch1/2026', 'Скворцова ч.1 (2026)')
-old = old_list('skvortsova')
-skv21 = [('Математика 4 клас, частина 1 (видання 2021 року)', chunks(old, 40, 'Сторінки'))]
-n21 = check(flat_ids(skv21), IMG + 'skvortsova-ch1', 'Скворцова ч.1 (2021)')
-write(REPO + '/src/data/skvortsova-matematyka-4-ch1.ts', [
-    '// Дані книги «Математика, 4 клас, частина 1» — Світлана Скворцова, Оксана Онопрієнко. ДВА видання (EditionPicker).',
-    f'// 2026 (Ранок): посторінково, уроки — зміст.html, розділи — PDF. Картинки в 2026/. Сверено: 0/0/0 vs {n} файлів.',
-    f'// 2021: {len(old)} сторінок старої сторінки, картинки N.webp у корені. Сверено: 0/0/0 vs {n21} файлів.',
-    '// Згенеровано scripts/gdz/gen_skvortsova_zaika_mat4.py.',
-], {'author': 'Світлана Скворцова, Оксана Онопрієнко', 'publisher': 'Ранок', 'city': 'Київ • Харків', 'year': 2026,
-    'program': 'НУШ', 'grif': GRIF, 'updatedAt': '2026-12-08'}, skv, skv21, n)
-
-# ---------- Заїка ----------
-ZAI = SAVE + '/математика 4 клас Заїка частина 1'
 
 
 def zai_item(x):
@@ -103,36 +74,129 @@ def zai_item(x):
     return (x, 'У' + x[8:])
 
 
-raw = parse(ZAI + '/зміст.html')
-less = [(re.sub(r'\s*\(с\.\s*[\d–-]+\)$', '', r), [zai_item(x) for _, xs in ts for x in xs],
-         int(re.search(r'\(с\.\s*(\d+)', r).group(1))) for r, ts in raw]
-pages = {t + str(i): p for i, (t, _, p) in enumerate(less)}
-starts = [
-    ('Розділ 1. Повторення вивченого матеріалу в 3 класі', 4),
-    ('Розділ 2. Письмове множення і ділення на одноцифрове число', 44),
-    ('Розділ 3. Письмове множення і ділення на двоцифрове число', 66),
-    ('Розділ 4. Нумерація багатоцифрових чисел', 93),
-    ('Розділ 5. Використання нумерації для виконання дій. Усні обчислення', 115),
-    ('Мої математичні успіхи', 139),
-]
-out = [(name, []) for name, _ in starts]
-for t, items, p in less:
-    k = max(i for i, (_, s) in enumerate(starts) if s <= p)
-    out[k][1].append((t, items))
-zai = [(r, ts) for r, ts in out if ts]
-nums = [x for _, ts in zai for _, xs in ts for x in xs if isinstance(x, int)]
-assert nums == list(range(1, len(nums) + 1)), 'вправи не наскрізні'
-n = check(flat_ids(zai), IMG + 'zaika-ch1/2026', 'Заїка ч.1 (2026)')
-old = old_list('zaika')
-zai21 = [('Математика 4 клас, частина 1 (видання 2021 року)', chunks(old, 100, 'Вправи'))]
-real21 = {f[:-5] for f in os.listdir(IMG + 'zaika-ch1') if f.endswith('.webp')}
-assert set(map(str, old)) <= real21
-print('Заїка ч.1 (2021): кнопок', len(old))
-write(REPO + '/src/data/zaika-matematyka-4-ch1.ts', [
-    '// Дані книги «Математика, 4 клас, частина 1» — Антоніна Заїка, Світлана Тарнавська. ДВА видання (EditionPicker).',
-    f'// 2026: вправи 1..{len(nums)} + «Мої математичні успіхи», уроки — зміст.html, розділи — ЗМІСТ PDF. Картинки в 2026/.',
-    f'//   Сверено: 0/0/0 vs {n} файлів.',
-    f'// 2021: {len(old)} вправ старої сторінки, картинки N.webp у корені.',
-    '// Згенеровано scripts/gdz/gen_skvortsova_zaika_mat4.py.',
-], {'author': 'Антоніна Заїка, Світлана Тарнавська', 'publisher': 'Підручники і посібники', 'city': 'Тернопіль', 'year': 2026, 'program': 'НУШ', 'grif': GRIF,
-    'updatedAt': '2026-12-08'}, zai, zai21, n)
+# ---------- Скворцова ----------
+def skvortsova():
+    SKV = SAVE + '/математика 4 клас Скворцова частина 1'
+    if not os.path.isdir(SKV):
+        SKV = SAVE + '/готово/математика 4 клас Скворцова частина 1'
+    # у зміст.html розбиті сторінки записані як storinka-46 — розгортаємо на дві картинки
+    zm_items = lessons(SKV + '/зміст.html', lambda x: x)
+    real = {f[:-5] for f in os.listdir(SKV + '/фото') if f.endswith('.webp')}
+    less = []
+    for t, xs in zm_items:
+        ys = []
+        for x in xs:
+            ys += [x] if x in real else sorted(r for r in real if r.startswith(x + '-'))
+        less.append((t, [skv_item(y) for y in ys]))
+    page = lambda it: it if isinstance(it, int) else int(it[0].split('-')[0])
+    skv = group(less, [
+        ('Розділ 1. Узагальнюємо та систематизуємо вивчене в 3 класі', 4),
+        ('Розділ 2. Вивчаємо письмові прийоми множення і ділення', 28),
+        ('Розділ 3. Вивчаємо нумерацію багатоцифрових чисел', 76),
+        ('Розділ 4. Додаємо і віднімаємо багатоцифрові числа', 110),
+        ('Геометричні фігури', 136),
+    ], lambda t, items: page(items[0]))
+    n = check(flat_ids(skv), IMG + 'skvortsova-ch1/2026', 'Скворцова ч.1 (2026)')
+    old = old_list('skvortsova')
+    skv21 = [('Математика 4 клас, частина 1 (видання 2021 року)', chunks(old, 40, 'Сторінки'))]
+    n21 = check(flat_ids(skv21), IMG + 'skvortsova-ch1', 'Скворцова ч.1 (2021)')
+    write(REPO + '/src/data/skvortsova-matematyka-4-ch1.ts', [
+        '// Дані книги «Математика, 4 клас, частина 1» — Світлана Скворцова, Оксана Онопрієнко. ДВА видання (EditionPicker).',
+        f'// 2026 (Ранок): посторінково, уроки — зміст.html, розділи — PDF. Картинки в 2026/. Сверено: 0/0/0 vs {n} файлів.',
+        f'// 2021: {len(old)} сторінок старої сторінки, картинки N.webp у корені. Сверено: 0/0/0 vs {n21} файлів.',
+        '// Згенеровано scripts/gdz/gen_skvortsova_zaika_mat4.py.',
+    ], {'author': 'Світлана Скворцова, Оксана Онопрієнко', 'publisher': 'Ранок', 'city': 'Київ • Харків', 'year': 2026,
+        'program': 'НУШ', 'grif': GRIF, 'updatedAt': '2026-12-08'}, skv, skv21, n)
+
+
+# ---------- Заїка ----------
+def zaika_ch1():
+    ZAI = SAVE + '/математика 4 клас Заїка частина 1'
+
+
+
+    raw = parse(ZAI + '/зміст.html')
+    less = [(re.sub(r'\s*\(с\.\s*[\d–-]+\)$', '', r), [zai_item(x) for _, xs in ts for x in xs],
+             int(re.search(r'\(с\.\s*(\d+)', r).group(1))) for r, ts in raw]
+    pages = {t + str(i): p for i, (t, _, p) in enumerate(less)}
+    starts = [
+        ('Розділ 1. Повторення вивченого матеріалу в 3 класі', 4),
+        ('Розділ 2. Письмове множення і ділення на одноцифрове число', 44),
+        ('Розділ 3. Письмове множення і ділення на двоцифрове число', 66),
+        ('Розділ 4. Нумерація багатоцифрових чисел', 93),
+        ('Розділ 5. Використання нумерації для виконання дій. Усні обчислення', 115),
+        ('Мої математичні успіхи', 139),
+    ]
+    out = [(name, []) for name, _ in starts]
+    for t, items, p in less:
+        k = max(i for i, (_, s) in enumerate(starts) if s <= p)
+        out[k][1].append((t, items))
+    zai = [(r, ts) for r, ts in out if ts]
+    nums = [x for _, ts in zai for _, xs in ts for x in xs if isinstance(x, int)]
+    assert nums == list(range(1, len(nums) + 1)), 'вправи не наскрізні'
+    n = check(flat_ids(zai), IMG + 'zaika-ch1/2026', 'Заїка ч.1 (2026)')
+    old = old_list('zaika')
+    zai21 = [('Математика 4 клас, частина 1 (видання 2021 року)', chunks(old, 100, 'Вправи'))]
+    real21 = {f[:-5] for f in os.listdir(IMG + 'zaika-ch1') if f.endswith('.webp')}
+    assert set(map(str, old)) <= real21
+    print('Заїка ч.1 (2021): кнопок', len(old))
+    write(REPO + '/src/data/zaika-matematyka-4-ch1.ts', [
+        '// Дані книги «Математика, 4 клас, частина 1» — Антоніна Заїка, Світлана Тарнавська. ДВА видання (EditionPicker).',
+        f'// 2026: вправи 1..{len(nums)} + «Мої математичні успіхи», уроки — зміст.html, розділи — ЗМІСТ PDF. Картинки в 2026/.',
+        f'//   Сверено: 0/0/0 vs {n} файлів.',
+        f'// 2021: {len(old)} вправ старої сторінки, картинки N.webp у корені.',
+        '// Згенеровано scripts/gdz/gen_skvortsova_zaika_mat4.py.',
+    ], {'author': 'Антоніна Заїка, Світлана Тарнавська', 'publisher': 'Підручники і посібники', 'city': 'Тернопіль', 'year': 2026, 'program': 'НУШ', 'grif': GRIF,
+        'updatedAt': '2026-12-08'}, zai, zai21, n)
+
+
+# ---------- Заїка ч.2 ----------
+def zaika_ch2():
+    ZAI2 = SAVE + '/математика 4 клас Заїка частина 2'
+    raw = parse(ZAI2 + '/зміст.html')
+    less = [(re.sub(r'\s*\(с\.\s*[\d–-]+\)$', '', r), [zai_item(x) for _, xs in ts for x in xs],
+             int(re.search(r'\(с\.\s*(\d+)', r).group(1))) for r, ts in raw]
+    starts = [
+        ('Розділ 6. Дії з багатоцифровими числами. Письмове додавання і віднімання', 4),
+        ('Розділ 7. Письмове множення багатоцифрового числа на одноцифрове', 16),
+        ('Розділ 8. Площа', 24),
+        ('Розділ 9. Письмове ділення багатоцифрового числа на одноцифрове', 47),
+        ('Розділ 10. Швидкість тіла в прямолінійному рівномірному русі', 59),
+        ('Розділ 11. Письмове множення на двоцифрове число', 75),
+        ('Розділ 12. Письмове ділення багатоцифрового числа на двоцифрове', 90),
+        ('Розділ 13. Письмове множення на трицифрове число', 105),
+        ('Розділ 14. Письмове ділення на трицифрове число', 113),
+        ('Розділ 15. Звичайні дроби', 124),
+        ('Мої математичні успіхи', 139),
+    ]
+    out = [(name, []) for name, _ in starts]
+    for t, items, p in less:
+        k = max(i for i, (_, s) in enumerate(starts) if s <= p)
+        out[k][1].append((t, items))
+    zai2 = [(r, ts) for r, ts in out if ts]
+    assert len(zai2) == len(starts), 'порожній розділ'
+    nums = [x for _, ts in zai2 for _, xs in ts for x in xs if isinstance(x, int)]
+    assert nums == [v for v in range(1, 657) if v != 622], 'вправи 2026 не 1..656 без 622'
+    n = check(flat_ids(zai2), IMG + 'zaika-ch2/2026', 'Заїка ч.2 (2026)')
+    old = old_list('zaika', 'ch2', '6a73509')
+    assert old == list(range(1, 649)), 'стара сторінка ч.2 — не 1..648'
+    mmu = sorted((f[:-5] for f in os.listdir(IMG + 'zaika-ch2') if re.fullmatch(r'mmu-\d+\.webp', f)), key=lambda x: int(x[4:]))
+    zai2_21 = [('Математика 4 клас, частина 2 (видання 2021 року)', chunks(old, 100, 'Вправи')),
+               ('Мої математичні успіхи', [('Мої математичні успіхи', [(x, 'У' + x[4:]) for x in mmu])])]
+    n21 = check(flat_ids(zai2_21), IMG + 'zaika-ch2', 'Заїка ч.2 (2021)')
+    write(REPO + '/src/data/zaika-matematyka-4-ch2.ts', [
+        '// Дані книги «Математика, 4 клас, частина 2» — Антоніна Заїка, Світлана Тарнавська. ДВА видання на двох адресах.',
+        f'// 2026: вправи 1..656 (вправи 622 у підручнику немає) + «Мої математичні успіхи», уроки — зміст.html,',
+        f'//   розділи — заголовки сторінок PDF. Картинки в 2026/. Сверено: 0/0/0 vs {n} файлів.',
+        f'// 2021: {len(old)} вправ старої сторінки + {len(mmu)} «Мої математичні успіхи» (mmu-N), картинки в корені.',
+        f'//   Сверено: 0/0/0 vs {n21} файлів.',
+        '// Згенеровано scripts/gdz/gen_skvortsova_zaika_mat4.py.',
+    ], {'author': 'Антоніна Заїка, Світлана Тарнавська', 'publisher': 'Підручники і посібники', 'city': 'Тернопіль', 'year': 2026, 'program': 'НУШ', 'grif': GRIF,
+        'updatedAt': '2026-12-16'}, zai2, zai2_21, n)
+
+
+BOOKS = {'skvortsova': skvortsova, 'zaika-ch1': zaika_ch1, 'zaika-ch2': zaika_ch2}
+# Запуск: без аргументів — усі три книги; або назви: python3 gen_skvortsova_zaika_mat4.py zaika-ch2
+# (зміст ч.1 Заїки/Скворцової вже може лежати не там — тоді запускати лише потрібну книгу).
+for b in sys.argv[1:] or BOOKS:
+    BOOKS[b]()

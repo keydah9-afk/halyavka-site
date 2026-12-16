@@ -1,0 +1,28 @@
+---
+import EditionBookPage from '~/components/EditionBookPage.astro';
+import cover2026 from '../../../assets/images/covers/4-mat-zaika-2026-gdz-ch2.webp';
+import cover2021 from '../../../assets/images/covers/4-mat-zaika-2021-gdz-ch2.webp';
+import { meta, meta2021, sections2021, exercisesCount2021 } from '~/data/zaika-matematyka-4-ch2';
+
+// Видання 2021. Інше видання — /4-klas/gdz-matematyka-zaika-ch2/ (дві адреси з 16.12.2026, плашка EditionSwitch).
+// Кнопки 1..648 — ті самі, що на старій сторінці (ImageGallery), тож старі посилання #N працюють тут.
+---
+
+<EditionBookPage
+  title="ГДЗ математика 4 клас — Заїка 2 частина (видання 2021)"
+  description="ГДЗ до підручника «Математика, 4 клас, частина 2» Антоніни Заїки та Світлани Тарнавської, видання 2021 року. Усі завдання з докладним поясненням і розв'язками, складені відповідно до навчальної програми НУШ."
+  subject="Математика"
+  author={meta2021.author}
+  year={meta2021.year}
+  publisher={meta.publisher}
+  city={meta.city}
+  program={meta2021.program}
+  updatedAt={meta.updatedAt}
+  cover={cover2021}
+  base="/images/4-klas/gdz-matematyka-zaika-ch2"
+  sections={sections2021}
+  count={exercisesCount2021}
+  current={{ label: 'Видання 2021 року', note: 'біла обкладинка в клітинку', cover: cover2021, href: '/4-klas/gdz-matematyka-zaika-ch2-2021/' }}
+  other={{ label: 'Видання 2026 року', note: 'жовто-зелена обкладинка', cover: cover2026, href: '/4-klas/gdz-matematyka-zaika-ch2/' }}
+  prev={{ href: '/4-klas/gdz-matematyka-zaika-ch1-2021/', label: '← 1 частина' }}
+/>
