@@ -1,0 +1,90 @@
+---
+/*
+  EditionSwitch — плашка над кнопками вправ у книг, що мають ДВА видання на ДВОХ адресах
+  (з 15.12.2026; до того був EditionPicker — обидва видання на одній адресі з вибором у localStorage).
+
+  Ліворуч — яке видання на цій сторінці (обкладинка + рік), праворуч — посилання на інше видання.
+  Номери вправ у виданнях однакові, а завдання під ними різні: хто відкрив не своє видання,
+  бачить «помилки» в кожній вправі. Тому плашка видна завжди і підказує, де шукати рік у підручнику.
+*/
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+export interface EditionRef {
+  label: string; // «Видання 2026 року»
+  note?: string; // «жовта обкладинка»
+  cover: ImageMetadata;
+  href: string;
+}
+
+export interface Props {
+  current: EditionRef;
+  other: EditionRef;
+}
+
+const { current, other } = Astro.props;
+---
+
+<div class="es-root">
+  <div class="es-cur">
+    <Image src={current.cover} alt={`Обкладинка: ${current.label}`} width={64} height={96} class="es-cover" />
+    <div class="es-text">
+      <span class="es-kicker">ГДЗ на цій сторінці — до підручника:</span>
+      <b class="es-label">{current.label}</b>
+      {current.note && <span class="es-note">{current.note}</span>}
+    </div>
+  </div>
+  <a href={other.href} class="es-other">
+    <Image src={other.cover} alt={`Обкладинка: ${other.label}`} width={64} height={96} class="es-cover" />
+    <div class="es-text">
+      <span class="es-kicker">Не збігаються завдання? У тебе інше видання:</span>
+      <b class="es-label">{other.label} →</b>
+      {other.note && <span class="es-note">{other.note}</span>}
+    </div>
+  </a>
+  <p class="es-hint">
+    Рік видання надруковано на звороті титульної сторінки підручника — поруч зі знаком ©.
+  </p>
+</div>
+
+<style>
+  .es-root {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    max-width: 1000px;
+    width: 92%;
+    margin: 1.25rem auto 0;
+    text-align: left;
+  }
+  .es-cur, .es-other {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: 0.9rem;
+    border: 3px solid #003049;
+    background: #fdf0d5;
+    color: #003049;
+  }
+  .es-other {
+    border-color: #c1121f;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .es-other:hover, .es-other:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15); }
+  .es-cover { width: 56px; height: auto; border-radius: 4px; flex: none; }
+  .es-text { display: flex; flex-direction: column; gap: 0.1rem; line-height: 1.25; }
+  .es-kicker { font-size: 0.85rem; }
+  .es-label { font-size: 1.1rem; color: #c1121f; }
+  .es-note { font-size: 0.85rem; opacity: 0.85; }
+  .es-hint { grid-column: 1 / -1; margin: 0; font-size: 0.85rem; text-align: center; color: #003049; opacity: 0.85; }
+
+  @media (max-width: 640px) {
+    .es-root { grid-template-columns: 1fr; }
+  }
+
+  :global(.dark) .es-cur, :global(.dark) .es-other { background: #0b2233; color: #fdf0d5; }
+  :global(.dark) .es-cur { border-color: #fdf0d5; }
+  :global(.dark) .es-hint { color: #fdf0d5; }
+</style>

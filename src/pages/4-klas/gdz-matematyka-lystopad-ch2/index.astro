@@ -1,135 +1,29 @@
 ---
-import PageLayout from '../../../layouts/PageLayout.astro';
-import BookHero from '~/components/BookHero.astro';
-import EditionPicker from '~/components/EditionPicker.astro';
-import LabTools from '~/components/LabTools.astro';
-import RatingShare from '~/components/widgets/RatingShare.astro';
-import FacebookComments from '~/components/FacebookComments.astro';
-import RecentlyViewed from '../../../components/RecentlyViewed.astro';
-import BookSchema from '../../../components/BookSchema.astro';
-import GdzTracker from '../../../components/GdzTracker.astro';
-
-import coverImage from '../../../assets/images/covers/4-matem-lystopad-2-gdz.webp';
+import EditionBookPage from '~/components/EditionBookPage.astro';
+import cover2026 from '../../../assets/images/covers/4-matem-lystopad-2-gdz.webp';
 import cover2021 from '../../../assets/images/covers/4-mat-lystopad-2021-gdz-ch2.webp';
-import { meta, sections, sections2021, exercisesCount } from '~/data/lystopad-matematyka-4-ch2';
+import { meta, meta2021, sections, sections2021, exercisesCount, exercisesCount2021 } from '~/data/lystopad-matematyka-4-ch2';
 
-// Два видання на одній адресі (вибір — EditionPicker): 2026 і 2021. Дані — scripts/gdz/gen_lystopad_mat4.py.
-const title = 'ГДЗ математика 4 клас — Листопад 2 частина';
-const author = meta.author;
-const subject = 'Математика';
-const description =
-  "Повне ГДЗ до підручника «Математика, 4 клас, частина 2» Наталії Листопад — для видання 2026 року і для видання 2021 року. Множення і ділення багатоцифрових чисел, повторення за рік, «Дізнайся більше» й завдання з логічним навантаженням — з докладними поясненнями й розв'язками.";
-const typegdz = 'ГДЗ';
-
-const pageSeoProps = {
-  title: `${title} - Відповіді до підручника | halyavka.net`,
-  shortTitle: title,
-  description: description,
-  canonical: String(Astro.url.href),
-  openGraph: {
-    images: [{ url: coverImage, alt: title }],
-    type: 'book',
-    locale: 'uk_UA',
-  },
-  twitter: { card: 'summary_large_image' },
-};
-
-const editions = [
-  {
-    key: '2026',
-    label: 'Видання 2026 року',
-    note: 'зелена обкладинка',
-    cover: coverImage,
-    base: '/images/4-klas/gdz-matematyka-lystopad-ch2/2026',
-    sections,
-  },
-  {
-    key: '2021',
-    label: 'Видання 2021 року',
-    note: 'біла обкладинка',
-    cover: cover2021,
-    base: '/images/4-klas/gdz-matematyka-lystopad-ch2',
-    sections: sections2021,
-  },
-];
+// Видання 2026. Інше видання — /4-klas/gdz-matematyka-lystopad-ch2-2021/ (дві адреси з 15.12.2026, плашка EditionSwitch).
+// Дані обох видань — в одному data-файлі (sections / sections2021).
 ---
 
-<PageLayout metadata={pageSeoProps}>
-  <BookSchema
-    title={title}
-    author={author}
-    year={meta.year}
-    description={description}
-    coverImage={coverImage}
-    pageTitle={pageSeoProps.title}
-    pageDescription={pageSeoProps.description}
-    dateModified={new Date(meta.updatedAt)}
-  />
-
-  <main itemprop="mainContentOfPage" class="text-center">
-    <BookHero
-      title={title}
-      author={author}
-      year="2026 і 2021"
-      typegdz={typegdz}
-      img={coverImage}
-      alt={`${title} обкладинка`}
-      description={description}
-      publisher={meta.publisher}
-      city={meta.city}
-      program={meta.program}
-      count={exercisesCount}
-      countLabel="Вправ (2026)"
-      updatedAt={meta.updatedAt}
-      grif={meta.grif}
-    />
-
-    <EditionPicker id="gallery2" editions={editions} />
-  </main>
-
-  <div class="flex flex-wrap justify-center gap-3 my-5">
-    <a href="/4-klas/gdz-matematyka-lystopad-ch1/" class="ex-action-btn">← 1 частина</a>
-    <a href="/4-klas/" class="ex-action-btn">Усі ГДЗ для 4 класу</a>
-    <button type="button" data-lab-toggle aria-expanded="false" class="ex-action-btn ex-action-btn--lab">
-      🧪 Лабораторія
-    </button>
-  </div>
-  <LabTools subject={subject} />
-
-  <RatingShare classTitle={title} />
-
-  <RecentlyViewed />
-  <GdzTracker pageTitle={title} />
-
-  <div class="max-w-4xl mx-auto px-4">
-    <FacebookComments />
-  </div>
-</PageLayout>
-
-<style>
-  .ex-action-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 44px;
-    padding: 0 1.1rem;
-    border-radius: 8px;
-    border: 4px solid #c1121f;
-    background: #033049;
-    color: #fff;
-    font-weight: 600;
-    font-size: 1.05rem;
-    cursor: pointer;
-    transition: transform 0.15s, background-color 0.15s, box-shadow 0.15s;
-  }
-  .ex-action-btn:hover {
-    transform: translateY(-1px);
-    background: #204060;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  }
-  .ex-action-btn--lab {
-    background: #c1121f;
-    border-color: #033049;
-  }
-  .ex-action-btn--lab:hover { background: #a10e1a; }
-</style>
+<EditionBookPage
+  title="ГДЗ математика 4 клас — Листопад 2 частина"
+  description="Повне ГДЗ до підручника «Математика, 4 клас, частина 2» Наталії Листопад, видання 2026 року. Множення і ділення багатоцифрових чисел, повторення за рік, «Дізнайся більше» й завдання з логічним навантаженням — з докладними поясненнями й розв'язками."
+  subject="Математика"
+  author={meta.author}
+  year={meta.year}
+  publisher={meta.publisher}
+  city={meta.city}
+  program={meta.program}
+  grif={meta.grif}
+  updatedAt={meta.updatedAt}
+  cover={cover2026}
+  base="/images/4-klas/gdz-matematyka-lystopad-ch2/2026"
+  sections={sections}
+  count={exercisesCount}
+  current={{ label: 'Видання 2026 року', note: 'зелена обкладинка', cover: cover2026, href: '/4-klas/gdz-matematyka-lystopad-ch2/' }}
+  other={{ label: 'Видання 2021 року', note: 'біла обкладинка', cover: cover2021, href: '/4-klas/gdz-matematyka-lystopad-ch2-2021/' }}
+  prev={{ href: '/4-klas/gdz-matematyka-lystopad-ch1/', label: '← 1 частина' }}
+/>

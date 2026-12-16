@@ -1,0 +1,30 @@
+---
+import EditionBookPage from '~/components/EditionBookPage.astro';
+import cover2026 from '../../../assets/images/covers/4-ukr-mova-ponomareva-2026-ch1-gdz.webp';
+import cover2021 from '../../../assets/images/covers/4-ukr-mova-ponomareva-2021-gdz.webp';
+import { meta, meta2021, sections, sections2021, exercisesCount, exercisesCount2021 } from '~/data/ponomareva-ukr-mova-4';
+
+// Видання 2021. Інше видання — /4-klas/gdz-ukr-mova-ponomareva/ (дві адреси з 15.12.2026, плашка EditionSwitch).
+// Дані обох видань — в одному data-файлі (sections / sections2021).
+---
+
+<EditionBookPage
+  title="ГДЗ українська мова 4 клас — Пономарьова (видання 2021)"
+  description="ГДЗ до підручника «Українська мова та читання, 4 клас» Катерини Пономарьової та Любові Гайової, видання 2021 року. Усі вправи посторінково, з докладним поясненням і розв'язком, відповідно до навчальної програми НУШ."
+  subject="Українська мова"
+  author={meta2021.author}
+  year={meta2021.year}
+  publisher={meta.publisher}
+  city={meta.city}
+  program={meta2021.program}
+  updatedAt={meta.updatedAt}
+  cover={cover2021}
+  base="/images/4-klas/gdz-ukr-mova-ponomareva"
+  sections={sections2021}
+  count={exercisesCount2021}
+  countLabel="Сторінок"
+  noun="Стор."
+  altWord="на сторінці"
+  current={{ label: 'Видання 2021 року', note: '«Українська мова та читання»', cover: cover2021, href: '/4-klas/gdz-ukr-mova-ponomareva-2021/' }}
+  other={{ label: 'Видання 2026 року', note: '«Українська мова», частина 1', cover: cover2026, href: '/4-klas/gdz-ukr-mova-ponomareva/' }}
+/>
