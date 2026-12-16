@@ -1,0 +1,31 @@
+---
+import EditionBookPage from '~/components/EditionBookPage.astro';
+import cover2026 from '../../../assets/images/covers/4-mat-logachevska-2026-gdz-ch2.webp';
+import cover2021 from '../../../assets/images/covers/4-mat-logachevska-2021-gdz-ch2.webp';
+import { meta, meta2021, sections2021, exercisesCount2021 } from '~/data/logachevska-matematyka-4-ch2';
+
+// Видання 2021. Інше видання — /4-klas/gdz-matematyka-logachevska-ch2/ (дві адреси з 16.12.2026, плашка EditionSwitch).
+// Кнопки — ті самі сторінки, що на старій сторінці (ImageGallery), тож старі посилання #N працюють тут.
+---
+
+<EditionBookPage
+  title="ГДЗ математика 4 клас — Логачевська 2 частина (видання 2021)"
+  description="ГДЗ до підручника «Математика, 4 клас, частина 2» Світлани Логачевської та Тетяни Логачевської, видання 2021 року. Усі завдання з докладним поясненням і розв'язками, складені відповідно до навчальної програми НУШ."
+  subject="Математика"
+  author={meta2021.author}
+  year={meta2021.year}
+  publisher={meta.publisher}
+  city={meta.city}
+  program={meta2021.program}
+  updatedAt={meta.updatedAt}
+  cover={cover2021}
+  base="/images/4-klas/gdz-matematyka-logachevska-ch2"
+  sections={sections2021}
+  count={exercisesCount2021}
+  countLabel="Сторінок"
+  noun="Стор."
+  altWord="на сторінці"
+  current={{ label: 'Видання 2021 року', note: 'два автори, цифра 4 в білому квадраті', cover: cover2021, href: '/4-klas/gdz-matematyka-logachevska-ch2-2021/' }}
+  other={{ label: 'Видання 2026 року', note: 'три автори, цифра 4 в кольоровому колі', cover: cover2026, href: '/4-klas/gdz-matematyka-logachevska-ch2/' }}
+  prev={{ href: '/4-klas/gdz-matematyka-logachevska-ch1-2021/', label: '← 1 частина' }}
+/>

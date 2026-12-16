@@ -16,6 +16,16 @@ export const NARROW_VIEWER_BASES = new Set<string>([
   '/images/4-klas/gdz-ukr-mova-ponomareva/2026',
   '/images/4-klas/gdz-matematyka-skvortsova-ch1/2026',
   '/images/4-klas/gdz-matematyka-zaika-ch1/2026',
+  '/images/4-klas/gdz-matematyka-zaika-ch2/2026',
+  '/images/4-klas/gdz-matematyka-skvortsova-ch2/2026',
+  // Скворцова 2021 — теж набраний текст крупним шрифтом (ширина 375–500 px), не скан.
+  '/images/4-klas/gdz-matematyka-skvortsova-ch1',
+  '/images/4-klas/gdz-matematyka-skvortsova-ch2',
+  '/images/4-klas/gdz-matematyka-logachevska-ch1/2026',
+  '/images/4-klas/gdz-matematyka-logachevska-ch2/2026',
+  // Логачевська 2021 — так само набраний текст (500 px), не скан.
+  '/images/4-klas/gdz-matematyka-logachevska-ch1',
+  '/images/4-klas/gdz-matematyka-logachevska-ch2',
   '/images/5-klas/gdz-matematyka-ister',
   '/images/5-klas/gdz-matematyka-merzlyak',
   '/images/5-klas/gdz-matematyka-tarasenkova',
