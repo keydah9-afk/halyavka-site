@@ -9,29 +9,20 @@
 #   Розділи (h2) і теми (h3) — прямо зі зміст.html. Вправи 354 у підручнику немає (друк: 353 → 355, с. 129–130).
 #   Тема «Відмінювання прикметників у множині» двічі (вправи 227–231 і 237–241) — так і в друкованому ЗМІСТі.
 # 2021 — кнопки старої сторінки (ImageGallery, коміт OLD_COMMIT), 358 вправ 1–385 з пропусками.
-#   У папці лежить ще 299000000000000000000.webp — обрізок картинки 299 без кнопки (сміття, не чіпаємо);
-#   звірка його пропускає (IGNORE21).
+#   Обрізок картинки 299 без кнопки (299000000000000000000.webp) видалено 17.12.2026.
 #
 # Запуск: python3 scripts/gdz/gen_kravtsova_ukr4.py [--copy]
 #   --copy — спершу скопіювати картинки нового видання з «файлы/…/фото» у public (наявні не перезаписує).
 import sys, os, re, shutil, subprocess
 sys.path.insert(0, os.path.dirname(__file__))
-from zmist_lib import SAVE, REPO, parse, meta_ts, sections_ts, flat_ids, real_files, TYPES
+from zmist_lib import SAVE, REPO, parse, check, meta_ts, sections_ts, flat_ids, TYPES
 
 OLD_COMMIT = 'cae43d6'  # останній коміт зі старою сторінкою Кравцової (ImageGallery)
 SRC = SAVE + '/укр мова 4 клас Кравцова'
 IMG = REPO + '/public/images/4-klas/gdz-ukr-mova-kravtsova'
 GRIF = 'Рекомендовано Міністерством освіти і науки України (наказ МОН від 20.08.2025 № 1164)'
 NO_EXERCISE = {354}
-IGNORE21 = {'299000000000000000000'}
 
-
-def check(flat, d, what, ignore=frozenset()):
-    real = real_files(d) - set(ignore)
-    miss, extra, dups = sorted(real - set(flat)), sorted(set(flat) - real), len(flat) - len(set(flat))
-    print(f'{what}: кнопок {len(flat)} | файлів {len(real)} | missing {len(miss)} {miss[:8]} | extra {len(extra)} {extra[:8]} | dup {dups}')
-    assert not miss and not extra and not dups, f'{what}: звірка не зійшлась'
-    return len(real)
 
 
 def old_list():
@@ -75,14 +66,14 @@ def build():
 
     old = old_list()
     secs21 = [('Українська мова та читання 4 клас, частина 1 (видання 2021 року)', chunks(old, 60))]
-    n21 = check(flat_ids(secs21), IMG, 'Кравцова (2021)', IGNORE21)
+    n21 = check(flat_ids(secs21), IMG, 'Кравцова (2021)')
 
     L = [
         '// Дані книги «Українська мова, 4 клас» — Надія Кравцова, Алла Савчук. ДВА видання на двох адресах.',
         f'// Нове видання (титулка — 2025, наказ № 1164): {n} вправ 1–{nums[-1]} (354 у підручнику немає), розділи й теми — зміст.html.',
         '//   Картинки в 2026/. Сверено: 0/0/0.',
         f'// 2021 («Українська мова та читання, частина 1»): {n21} вправ = кнопки старої сторінки (ImageGallery, коміт {OLD_COMMIT}).',
-        '//   Картинки N.webp у корені папки (обрізок 299000000000000000000.webp без кнопки — сміття). Сверено: 0/0/0.',
+        '//   Картинки N.webp у корені папки. Сверено: 0/0/0.',
         '// Згенеровано scripts/gdz/gen_kravtsova_ukr4.py.',
         '',
     ]
