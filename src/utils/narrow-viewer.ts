@@ -16,6 +16,8 @@ export const NARROW_VIEWER_BASES = new Set<string>([
   '/images/4-klas/gdz-matematyka-lystopad-ch1',
   '/images/4-klas/gdz-matematyka-lystopad-ch2/2026',
   '/images/4-klas/gdz-ukr-mova-ponomareva/2026',
+  '/images/3-klas/gdz-ukr-mova-ponomareva/2025',
+  // Пономарьова 3 видання 2020 (корінь папки) НЕ вносити: скріншоти тексту ~400 px, показуються в натуральну величину.
   '/images/4-klas/gdz-matematyka-skvortsova-ch1/2026',
   '/images/4-klas/gdz-matematyka-zaika-ch1/2026',
   '/images/4-klas/gdz-matematyka-zaika-ch2/2026',

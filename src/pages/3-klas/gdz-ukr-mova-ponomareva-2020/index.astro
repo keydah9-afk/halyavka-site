@@ -1,0 +1,32 @@
+---
+import EditionBookPage from '~/components/EditionBookPage.astro';
+import cover2025 from '../../../assets/images/covers/3-ukr-mova-ponomareva-2025-gdz.webp';
+import cover2020 from '../../../assets/images/covers/3-ukr-mova-ponomareva-2020-gdz.webp';
+import { meta2020, sections2020, exercisesCount2020 } from '~/data/ponomareva-ukr-mova-3';
+
+// Видання 2020 (ці відповіді стояли на основній адресі до 17.12.2026; картинки — у корені папки, адреси не змінились).
+// Інше видання — /3-klas/gdz-ukr-mova-ponomareva/. Дані обох видань — в одному data-файлі (sections / sections2020).
+---
+
+<EditionBookPage
+  title="ГДЗ українська мова 3 клас — Пономарьова (видання 2020)"
+  description="ГДЗ до підручника «Українська мова та читання, 3 клас» (частина 1) Катерини Пономарьової та Любові Гайової, видання 2020 року. Усі вправи посторінково, за темами, з докладним поясненням і розв'язком, відповідно до навчальної програми НУШ."
+  subject="Українська мова"
+  author={meta2020.author}
+  year={meta2020.year}
+  publisher={meta2020.publisher}
+  city={meta2020.city}
+  program={meta2020.program}
+  grif={meta2020.grif}
+  updatedAt={meta2020.updatedAt}
+  cover={cover2020}
+  base="/images/3-klas/gdz-ukr-mova-ponomareva"
+  sections={sections2020}
+  count={exercisesCount2020}
+  countLabel="Сторінок"
+  noun="Стор."
+  altWord="на сторінці"
+  current={{ label: 'Видання 2020 року', note: 'гори й сонце на обкладинці', cover: cover2020, href: '/3-klas/gdz-ukr-mova-ponomareva-2020/' }}
+  other={{ label: 'Видання 2025 року', note: 'синя смуга «Нова українська школа» вгорі', cover: cover2025, href: '/3-klas/gdz-ukr-mova-ponomareva/' }}
+  klas={3}
+/>
