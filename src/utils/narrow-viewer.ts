@@ -11,6 +11,8 @@ export const NARROW_VIEWER_BASES = new Set<string>([
   '/images/2-klas/gdz-matematyka-lystopad',
   '/images/3-klas/gdz-matematyka-lystopad-ch1',
   '/images/3-klas/gdz-matematyka-lystopad-ch2',
+  '/images/3-klas/gdz-matematyka-lystopad-ch1/2025',
+  '/images/3-klas/gdz-matematyka-lystopad-ch2/2025',
   '/images/4-klas/gdz-matematyka-lystopad-ch1',
   '/images/4-klas/gdz-matematyka-lystopad-ch2/2026',
   '/images/4-klas/gdz-ukr-mova-ponomareva/2026',

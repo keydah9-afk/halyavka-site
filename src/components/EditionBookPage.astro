@@ -1,7 +1,8 @@
 ---
 /*
   EditionBookPage — сторінка ОДНОГО видання книги, в якої є два видання на двох адресах
-  (основна адреса — видання 2026, `…-2021/` — видання 2021; рішення 15.12.2026).
+  (4 клас: основна адреса — видання 2026, `…-2021/` — видання 2021, рішення 15.12.2026;
+  3 клас: основна — 2025, `…-2020/` — 2020, рішення 16.12.2026 — проп `klas={3}`).
   Над кнопками — EditionSwitch із посиланням на інше видання.
   Сторінки книг лише передають сюди дані; вигляд один для всіх таких книг.
 */
@@ -39,9 +40,12 @@ export interface Props {
   other: EditionRef;
   prev?: { href: string; label: string };
   next?: { href: string; label: string };
+  /** Клас для кнопки «Усі ГДЗ для N класу» (за замовчуванням 4 — книги 4 класу його не передають). */
+  klas?: number;
 }
 
 const p = Astro.props;
+const klas = p.klas ?? 4;
 
 // Перемикач частин у шапці (BookHero): номер частини береться з підписів prev/next («← 1 частина», «2 частина →»).
 const partNo = (l?: string) => Number(l?.match(/\d+/)?.[0]);
@@ -105,7 +109,7 @@ const pageSeoProps = {
 
   <div class="eb-actions">
     {p.prev && <a href={p.prev.href} class="eb-btn">{p.prev.label}</a>}
-    <a href="/4-klas/" class="eb-btn">Усі ГДЗ для 4 класу</a>
+    <a href={`/${klas}-klas/`} class="eb-btn">Усі ГДЗ для {klas} класу</a>
     {p.next && <a href={p.next.href} class="eb-btn">{p.next.label}</a>}
     <button type="button" data-lab-toggle aria-expanded="false" class="eb-btn eb-btn--lab">🧪 Лабораторія</button>
   </div>

@@ -1,116 +1,30 @@
 ---
-import PageLayout from '../../../layouts/PageLayout.astro';
-import BookHero from '~/components/BookHero.astro';
-import ExerciseGallery from '~/components/ExerciseGallery.astro';
-import LabTools from '~/components/LabTools.astro';
-import RatingShare from '~/components/widgets/RatingShare.astro';
-import FacebookComments from '~/components/FacebookComments.astro';
-import RecentlyViewed from '../../../components/RecentlyViewed.astro';
-import BookSchema from '../../../components/BookSchema.astro';
-import GdzTracker from '../../../components/GdzTracker.astro';
+import EditionBookPage from '~/components/EditionBookPage.astro';
+import cover2025 from '../../../assets/images/covers/3-matem-lystopad-2-2025-gdz.webp';
+import cover2020 from '../../../assets/images/covers/3-mat-lystopad-2020-gdz-ch2.webp';
+import { meta, meta2020, sections, sections2020, exercisesCount, exercisesCount2020 } from '~/data/lystopad-matematyka-3-ch2';
 
-import coverImage from '../../../assets/images/covers/3-matem-lystopad-2025-gdz.webp';
-import { meta, sections, exercisesCount } from '~/data/lystopad-matematyka-3-ch2';
-
-const title = 'ГДЗ математика 3 клас — Листопад 2 частина 2025';
-const author = meta.author;
-const year = meta.year;
-const subject = 'Математика';
-const description =
-  "Повне ГДЗ до підручника «Математика, 3 клас, частина 2» Наталії Листопад. Усі завдання за темами — додавання і віднімання в межах 1000, множення і ділення, письмові прийоми обчислень — з докладними поясненнями й розв'язками, за навчальною програмою.";
-const typegdz = 'ГДЗ';
-
-const pageSeoProps = {
-  title: `${title} - Відповіді до підручника | halyavka.net`,
-  shortTitle: title,
-  description: description,
-  canonical: String(Astro.url.href),
-  openGraph: {
-    images: [{ url: coverImage, alt: title }],
-    type: 'book',
-    locale: 'uk_UA',
-  },
-  twitter: { card: 'summary_large_image' },
-};
-
-const galleryBasePath = '/images/3-klas/gdz-matematyka-lystopad-ch2';
+// Видання 2025. Інше видання — /3-klas/gdz-matematyka-lystopad-ch2-2020/ (дві адреси з 17.12.2026, плашка EditionSwitch).
+// Дані обох видань — в одному data-файлі (sections / sections2020), генератор scripts/gdz/gen_lystopad_mat3.py.
 ---
 
-<PageLayout metadata={pageSeoProps}>
-  <BookSchema
-    title={title}
-    author={author}
-    year={year}
-    description={description}
-    coverImage={coverImage}
-    pageTitle={pageSeoProps.title}
-    pageDescription={pageSeoProps.description}
-    dateModified={new Date(meta.updatedAt)}
-  />
-
-  <main itemprop="mainContentOfPage" class="text-center">
-    <BookHero
-      title={title}
-      author={author}
-      year={year}
-      typegdz={typegdz}
-      img={coverImage}
-      alt={`${title} обкладинка`}
-      description={description}
-      publisher={meta.publisher}
-      city={meta.city}
-      program={meta.program}
-      count={exercisesCount}
-      updatedAt={meta.updatedAt}
-      grif={meta.grif}
-    />
-
-    <ExerciseGallery id="gallery2" base={galleryBasePath} sections={sections} />
-  </main>
-
-  <div class="flex flex-wrap justify-center gap-3 my-5">
-    <a href="/3-klas/" class="ex-action-btn">Усі ГДЗ для 3 класу</a>
-    <a href="/3-klas/gdz-matematyka-lystopad-ch1/" class="ex-action-btn">← 1 частина</a>
-    <button type="button" data-lab-toggle aria-expanded="false" class="ex-action-btn ex-action-btn--lab">
-      🧪 Лабораторія
-    </button>
-  </div>
-  <LabTools subject={subject} />
-
-  <RatingShare classTitle={title} />
-
-  <RecentlyViewed />
-  <GdzTracker pageTitle={title} />
-
-  <div class="max-w-4xl mx-auto px-4">
-    <FacebookComments />
-  </div>
-</PageLayout>
-
-<style>
-  .ex-action-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 44px;
-    padding: 0 1.1rem;
-    border-radius: 8px;
-    border: 4px solid #c1121f;
-    background: #033049;
-    color: #fff;
-    font-weight: 600;
-    font-size: 1.05rem;
-    cursor: pointer;
-    transition: transform 0.15s, background-color 0.15s, box-shadow 0.15s;
-  }
-  .ex-action-btn:hover {
-    transform: translateY(-1px);
-    background: #204060;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  }
-  .ex-action-btn--lab {
-    background: #c1121f;
-    border-color: #033049;
-  }
-  .ex-action-btn--lab:hover { background: #a10e1a; }
-</style>
+<EditionBookPage
+  title="ГДЗ математика 3 клас — Листопад 2 частина 2025"
+  description="Повне ГДЗ до підручника «Математика, 3 клас, частина 2» Наталії Листопад, видання 2025 року. Усі завдання — додавання і віднімання в межах 1000, множення і ділення, письмові прийоми обчислень — з докладними поясненнями й розв'язками, за навчальною програмою НУШ."
+  subject="Математика"
+  author={meta.author}
+  year={meta.year}
+  publisher={meta.publisher}
+  city={meta.city}
+  program={meta.program}
+  grif={meta.grif}
+  updatedAt={meta.updatedAt}
+  cover={cover2025}
+  base="/images/3-klas/gdz-matematyka-lystopad-ch2/2025"
+  sections={sections}
+  count={exercisesCount}
+  current={{ label: 'Видання 2025 року', note: 'рожева обкладинка', cover: cover2025, href: '/3-klas/gdz-matematyka-lystopad-ch2/' }}
+  other={{ label: 'Видання 2020 року', note: 'біла обкладинка', cover: cover2020, href: '/3-klas/gdz-matematyka-lystopad-ch2-2020/' }}
+  prev={{ href: '/3-klas/gdz-matematyka-lystopad-ch1/', label: '← 1 частина' }}
+  klas={3}
+/>

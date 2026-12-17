@@ -109,11 +109,13 @@ def sections_ts(name, secs):
     L = [f'export const {name}: Section[] = [']
     for rname, topics in secs:
         L += ['  {', f'    rozdil: {js(rname)},', '    paragraphs: [', "    { title: '', topics: ["]
-        for tname, xs in topics:
-            L.append(f'      {{ title: {js(tname)}, numbers: [{items(xs)}] }},')
+        for tp in topics:  # (тема, [item…]) або (тема, [item…], 'collapsed') — згорнутий спецблок
+            tname, xs = tp[0], tp[1]
+            col = ' collapsed: true,' if len(tp) > 2 and tp[2] == 'collapsed' else ''
+            L.append(f'      {{ title: {js(tname)},{col} numbers: [{items(xs)}] }},')
         L += ['    ] },', '    ],', '  },']
     return L + ['];', '']
 
 
 def flat_ids(secs):
-    return [str(x) if not isinstance(x, tuple) else x[0] for _, ts in secs for _, xs in ts for x in xs]
+    return [str(x) if not isinstance(x, tuple) else x[0] for _, ts in secs for tp in ts for x in tp[1]]
