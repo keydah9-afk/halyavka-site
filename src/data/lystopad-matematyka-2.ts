@@ -1,9 +1,10 @@
-// Дані книги «Математика, 2 клас» — Наталія Листопад (НУШ, УОВЦ «Оріон», Київ, 2025 — нове видання).
-// Наскрізні вправи 1..1003 (без дір). ЗМІСТ у підручнику ВІДСУТНІЙ — структура за навігатором користувача,
-// номери розкладені якорями (перша вправа теми). Мегадіри навігатора закриті доданими темами,
-// назви яких звірені за вмістом картинок (615, 670, 700, 730, 800, 900). Тему «Визначення часу
-// за годинником» (розкидані номери) розпущено по локальних темах.
-// Згенеровано scratchpad/gen-lystopad-mat2.mjs. Сверено: 0 missing / 0 extra / 0 dup vs 1003 файлів.
+// Дані книги «Математика, 2 клас» — Наталія Листопад (НУШ, УОВЦ «Оріон», Київ).
+// ДВА видання на двох адресах (з 22.12.2026, плашка EditionSwitch):
+//   2025 — /2-klas/gdz-matematyka-lystopad/: розділи — зміст.html (тем у підручнику немає, довгі розділи — сотнями),
+//   картинки в підпапці 2025/. Звірено: 0 missing / 0 extra / 0 dup vs 1003 файлів.
+//   2019 — /2-klas/gdz-matematyka-lystopad-2019/: розділи й теми як на сайті до 22.12.2026, картинки в корені папки.
+//   Звірено: 0/0/0 vs 1003 файлів.
+// Згенеровано scripts/gdz/gen_lystopad_mat2.py — руками не правити.
 
 export const meta = {
   author: 'Наталія Листопад',
@@ -12,7 +13,17 @@ export const meta = {
   year: 2025,
   program: 'НУШ',
   grif: 'Рекомендовано Міністерством освіти і науки України (наказ МОН від 21.02.2025 № 345)',
-  updatedAt: '2026-07-23',
+  updatedAt: '2026-12-22',
+};
+
+export const meta2019 = {
+  author: 'Наталія Листопад',
+  publisher: 'УОВЦ «Оріон»',
+  city: 'Київ',
+  year: 2019,
+  program: 'НУШ',
+  grif: 'Рекомендовано Міністерством освіти і науки України (наказ МОН від 28.03.2019 № 407)',
+  updatedAt: '2026-12-22',
 };
 
 export type ExItem = number | string | { file: string; label: string };
@@ -33,7 +44,60 @@ export interface Section {
 const range = (from: number, to: number): number[] =>
   Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
+const countOf = (s: Section[]) =>
+  s.flatMap((x) => x.paragraphs.flatMap((p) => p.topics.flatMap((t) => t.numbers))).length;
+
 export const sections: Section[] = [
+  {
+    rozdil: 'Розділ 1. Повторення вивченого в 1 класі',
+    paragraphs: [
+    { title: '', topics: [
+      { title: 'Вправи 1–70', numbers: [...range(1, 70)] },
+    ] },
+    ],
+  },
+  {
+    rozdil: 'Розділ 2. Додавання і віднімання одноцифрових чисел',
+    paragraphs: [
+    { title: '', topics: [
+      { title: 'Вправи 71–170', numbers: [...range(71, 170)] },
+      { title: 'Вправи 171–239', numbers: [...range(171, 239)] },
+    ] },
+    ],
+  },
+  {
+    rozdil: 'Розділ 3. Додавання і віднімання двоцифрових чисел',
+    paragraphs: [
+    { title: '', topics: [
+      { title: 'Вправи 240–339', numbers: [...range(240, 339)] },
+      { title: 'Вправи 340–439', numbers: [...range(340, 439)] },
+      { title: 'Вправи 440–507', numbers: [...range(440, 507)] },
+    ] },
+    ],
+  },
+  {
+    rozdil: 'Розділ 4. Множення і ділення',
+    paragraphs: [
+    { title: '', topics: [
+      { title: 'Вправи 508–607', numbers: [...range(508, 607)] },
+      { title: 'Вправи 608–707', numbers: [...range(608, 707)] },
+      { title: 'Вправи 708–807', numbers: [...range(708, 807)] },
+      { title: 'Вправи 808–907', numbers: [...range(808, 907)] },
+      { title: 'Вправи 908–980', numbers: [...range(908, 980)] },
+    ] },
+    ],
+  },
+  {
+    rozdil: 'Розділ 5. Повторення за рік',
+    paragraphs: [
+    { title: '', topics: [
+      { title: 'Вправи 981–1003', numbers: [...range(981, 1003)] },
+    ] },
+    ],
+  },
+];
+
+export const sections2019: Section[] = [
   {
     rozdil: 'Розділ 1. Повторення вивченого в 1 класі',
     paragraphs: [
@@ -149,4 +213,5 @@ export const sections: Section[] = [
   },
 ];
 
-export const exercisesCount = 1003;
+export const exercisesCount = countOf(sections);
+export const exercisesCount2019 = countOf(sections2019);

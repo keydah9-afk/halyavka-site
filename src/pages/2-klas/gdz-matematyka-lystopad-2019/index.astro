@@ -1,0 +1,29 @@
+---
+import EditionBookPage from '~/components/EditionBookPage.astro';
+import cover2025 from '../../../assets/images/covers/2-matem-lystopad-gdz.webp';
+import cover2019 from '../../../assets/images/covers/2-matem-lystopad-vyd2019-gdz.webp';
+import { meta2019, sections2019, exercisesCount2019 } from '~/data/lystopad-matematyka-2';
+
+// Видання 2019 (ці відповіді стояли на основній адресі до 22.12.2026; картинки — у корені папки, адреси не змінились).
+// Інше видання — /2-klas/gdz-matematyka-lystopad/. Дані обох видань — в одному data-файлі (sections / sections2019).
+---
+
+<EditionBookPage
+  title="ГДЗ математика 2 клас — Листопад (видання 2019)"
+  description="ГДЗ до підручника «Математика, 2 клас» Наталії Листопад, видання 2019 року. Усі завдання за темами — додавання й віднімання, таблиці множення і ділення, геометричні фігури — з докладними поясненнями й розв'язками, за навчальною програмою НУШ."
+  subject="Математика"
+  author={meta2019.author}
+  year={meta2019.year}
+  publisher={meta2019.publisher}
+  city={meta2019.city}
+  program={meta2019.program}
+  grif={meta2019.grif}
+  updatedAt={meta2019.updatedAt}
+  cover={cover2019}
+  base="/images/2-klas/gdz-matematyka-lystopad"
+  sections={sections2019}
+  count={exercisesCount2019}
+  current={{ label: 'Видання 2019 року', note: 'мурахи й їжачки на обкладинці', cover: cover2019, href: '/2-klas/gdz-matematyka-lystopad-2019/' }}
+  other={{ label: 'Видання 2025 року', note: 'діти ловлять рибу й метеликів на обкладинці', cover: cover2025, href: '/2-klas/gdz-matematyka-lystopad/' }}
+  klas={2}
+/>

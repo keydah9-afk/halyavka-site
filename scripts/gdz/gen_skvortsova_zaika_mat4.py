@@ -17,7 +17,9 @@
 # Скворцова ч.2 (16.12.2026) — так само, дві адреси: …-skvortsova-ch2/ (2026) і …-skvortsova-ch2-2021/.
 #   2026: 134 сторінки = 150 картинок (16 сторінок розбиті на -1/-2 → «7а», «7б»); розділи 5–8 — div.part
 #   зміст.html = заголовки PDF; с. 44, 83, 125, 139 — навчальні проєкти, картинок немає. Гриф з PDF: № 1164.
-#   2021: 125 сторінок старої сторінки (ImageGallery, коміт 257ce2e).
+#   2021 (22.12.2026): 114 сторінок = файли 2021/. До цього на адресі -2021 стояли 125 картинок у корені папки —
+#   це відповіді до 1-Ї ЧАСТИНИ (Розділи 1–4), залиті помилково; у 2021/ їх НЕ копіювати. Немає сторінок
+#   41, 52, 76, 77, 79, 81–83, 89, 93, 97, 101, 105, 118, 128, 131 — їх немає і в джерелі.
 import sys, os, re, subprocess
 sys.path.insert(0, os.path.dirname(__file__))
 from zmist_lib import SAVE, REPO, parse, check, meta_ts, sections_ts, flat_ids, TYPES
@@ -51,10 +53,13 @@ def group(less, starts, first_page):
     return [(r, ts) for (r, _), (_, ts) in zip(starts, out) if ts]
 
 
-def write(path, head, meta, secs, secs21, n26):
+def write(path, head, meta, secs, secs21, n26, updated21=None):
     L = head + ['']
     L += meta_ts('meta', meta)
-    L += meta_ts('meta2021', {'author': meta['author'], 'year': 2021, 'program': 'НУШ'})
+    m21 = {'author': meta['author'], 'year': 2021, 'program': 'НУШ'}
+    if updated21:
+        m21['updatedAt'] = updated21
+    L += meta_ts('meta2021', m21)
     L += TYPES.split('\n') + sections_ts('sections', secs) + sections_ts('sections2021', secs21)
     L += ['export const exercisesCount = countOf(sections);', 'export const exercisesCount2021 = countOf(sections2021);', '']
     open(path, 'w', encoding='utf-8').write('\n'.join(L))
@@ -224,20 +229,22 @@ def skvortsova_ch2():
     pages = sorted({page(x) for _, ts in skv2 for _, xs in ts for x in xs})
     assert sorted(set(range(4, 142)) - set(pages)) == [44, 83, 125, 139], 'інші пропуски сторінок'  # 4 навчальні проєкти
     n = check(flat_ids(skv2), IMG + 'skvortsova-ch2/2026', 'Скворцова ч.2 (2026)')
-    old = old_list('skvortsova', 'ch2', '257ce2e')
-    skv2_21 = [('Математика 4 клас, частина 2 (видання 2021 року)', chunks(old, 42, 'Сторінки'))]
-    n21 = check(flat_ids(skv2_21), IMG + 'skvortsova-ch2', 'Скворцова ч.2 (2021)')
+    img21 = IMG + 'skvortsova-ch2/2021'
+    old = sorted(int(f[:-5]) for f in os.listdir(img21) if re.fullmatch(r'\d+\.webp', f))
+    skv2_21 = [('Математика 4 клас, частина 2 (видання 2021 року)', chunks(old, 38, 'Сторінки'))]
+    n21 = check(flat_ids(skv2_21), img21, 'Скворцова ч.2 (2021)')
     write(REPO + '/src/data/skvortsova-matematyka-4-ch2.ts', [
         '// Дані книги «Математика, 4 клас, частина 2» — Світлана Скворцова, Оксана Онопрієнко. ДВА видання на двох адресах.',
         f'// 2026 (Ранок): посторінково, сторінок {len(pages)}; розбиті на дві картинки — з підписами «7а», «7б»,',
         '//   уроки — зміст.html, розділи 5–8 — заголовки PDF. Сторінок 44, 83, 125, 139 (навчальні проєкти) немає.',
         f'//   Картинки в 2026/. Сверено: 0/0/0 vs {n} файлів.',
-        f'// 2021: {len(old)} сторінок старої сторінки (ImageGallery, коміт 257ce2e), картинки N.webp у корені.',
+        f'// 2021: {len(old)} сторінок, картинки в 2021/ (з 22.12.2026). Картинки N.webp у корені — відповіді до 1-ї частини,',
+        '//   залиті сюди помилково, сторінка їх більше не показує. Немає с. 41, 52, 76, 77, 79, 81–83, 89, 93, 97, 101, 105, 118, 128, 131.',
         f'//   Сверено: 0/0/0 vs {n21} файлів.',
         '// Згенеровано scripts/gdz/gen_skvortsova_zaika_mat4.py skvortsova-ch2.',
     ], {'author': 'Світлана Скворцова, Оксана Онопрієнко', 'publisher': 'Ранок', 'city': 'Київ • Харків', 'year': 2026,
         'program': 'НУШ', 'grif': 'Рекомендовано Міністерством освіти і науки України (наказ МОН від 20.08.2025 № 1164)',
-        'updatedAt': '2026-12-16'}, skv2, skv2_21, n)
+        'updatedAt': '2026-12-16'}, skv2, skv2_21, n, updated21='2026-12-22')
 
 
 BOOKS = {'skvortsova': skvortsova, 'zaika-ch1': zaika_ch1, 'zaika-ch2': zaika_ch2, 'skvortsova-ch2': skvortsova_ch2}

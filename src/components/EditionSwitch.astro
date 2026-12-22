@@ -20,9 +20,11 @@ export interface EditionRef {
 export interface Props {
   current: EditionRef;
   other: EditionRef;
+  /** Своя підказка, якщо рік у видань однаковий (Глазова 5). */
+  hint?: string;
 }
 
-const { current, other } = Astro.props;
+const { current, other, hint } = Astro.props;
 ---
 
 <div class="es-root">
@@ -43,7 +45,7 @@ const { current, other } = Astro.props;
     </div>
   </a>
   <p class="es-hint">
-    Рік видання надруковано на звороті титульної сторінки підручника — поруч зі знаком ©.
+    {hint ?? 'Рік видання надруковано на звороті титульної сторінки підручника — поруч зі знаком ©.'}
   </p>
 </div>
 

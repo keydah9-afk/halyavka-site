@@ -42,6 +42,8 @@ export interface Props {
   next?: { href: string; label: string };
   /** Клас для кнопки «Усі ГДЗ для N класу» (за замовчуванням 4 — книги 4 класу його не передають). */
   klas?: number;
+  /** Підказка в плашці EditionSwitch замість «дивись рік видання». */
+  hint?: string;
 }
 
 const p = Astro.props;
@@ -102,7 +104,7 @@ const pageSeoProps = {
       parts={parts}
     />
 
-    <EditionSwitch current={p.current} other={p.other} />
+    <EditionSwitch current={p.current} other={p.other} hint={p.hint} />
 
     <ExerciseGallery id="gallery2" base={p.base} sections={p.sections} noun={p.noun} altWord={p.altWord} />
   </main>

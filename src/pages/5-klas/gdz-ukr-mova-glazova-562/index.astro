@@ -1,0 +1,30 @@
+---
+import EditionBookPage from '~/components/EditionBookPage.astro';
+import coverImage from '../../../assets/images/covers/5-ukr-mova-glazova-2022-gdz.webp';
+import { meta562, sections562, exercisesCount562 } from '~/data/glazova-ukr-mova-5';
+
+// Рання електронна версія підручника 2022 року: 562 вправи, 272 с. Ці відповіді (490 із 562) стояли на основній адресі
+// до 22.12.2026; картинки — у корені папки, адреси не змінились. Друкована версія (506 вправ) — /5-klas/gdz-ukr-mova-glazova/.
+// Дані обох версій — в одному data-файлі (sections / sections562).
+---
+
+<EditionBookPage
+  title="ГДЗ українська мова 5 клас — Глазова (підручник на 562 вправи)"
+  description="ГДЗ до підручника «Українська мова, 5 клас» Олександри Глазової 2022 року, версія на 562 вправи (272 сторінки). Відповіді за параграфами — лексикологія, будова слова, фонетика, орфографія, синтаксис і пунктуація — за навчальною програмою НУШ."
+  subject="Українська мова"
+  author={meta562.author}
+  year={meta562.year}
+  publisher={meta562.publisher}
+  city={meta562.city}
+  program={meta562.program}
+  grif={meta562.grif}
+  updatedAt={meta562.updatedAt}
+  cover={coverImage}
+  base="/images/5-klas/gdz-ukr-mova-glazova"
+  sections={sections562}
+  count={exercisesCount562}
+  current={{ label: 'Підручник на 562 вправи', note: '272 сторінки, 2022 рік', cover: coverImage, href: '/5-klas/gdz-ukr-mova-glazova-562/' }}
+  other={{ label: 'Підручник на 506 вправ', note: '240 сторінок, 2022 рік', cover: coverImage, href: '/5-klas/gdz-ukr-mova-glazova/' }}
+  hint="Обидва варіанти — 2022 року й з однаковою обкладинкою. Подивись у кінці підручника, який номер має остання вправа: 506 чи 562."
+  klas={5}
+/>

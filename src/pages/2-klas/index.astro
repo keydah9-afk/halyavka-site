@@ -8,11 +8,15 @@ import RecentlyViewed from '../../components/RecentlyViewed.astro';
 
 // 1. Импортируем изображения обложек из папки src/assets
 import coverMatLystopad from '../../assets/images/covers/200/2-matem-lystopad-gdz.webp';
+import coverMatZaika from '../../assets/images/covers/200/2-mat-zaika-2025-gdz.webp';
+import coverMatSkvortsova from '../../assets/images/covers/200/2-mat-skvortsova-2025-gdz.webp';
 import coverUkrPonomareva from '../../assets/images/covers/200/2-ukr-mova-ponomareva-2019-gdz.webp';
 
 const books = [
   // 2. Используем импортированные объекты вместо строк
   { cover: coverMatLystopad, subject: 'Математика', author: 'Листопад', type: 'ГДЗ', href: '/2-klas/gdz-matematyka-lystopad/' },
+  { cover: coverMatZaika, subject: 'Математика', author: 'Заїка', type: 'ГДЗ', href: '/2-klas/gdz-matematyka-zaika/' },
+  { cover: coverMatSkvortsova, subject: 'Математика', author: 'Скворцова', type: 'ГДЗ', href: '/2-klas/gdz-matematyka-skvortsova/' },
   
   { cover: coverUkrPonomareva, subject: 'Українська мова', author: 'Пономарева', type: 'ГДЗ', href: '/2-klas/gdz-ukr-mova-ponomareva/' }
 ];
