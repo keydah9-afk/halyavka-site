@@ -2,15 +2,17 @@
 import EditionBookPage from '~/components/EditionBookPage.astro';
 import cover2025 from '../../../assets/images/covers/2-ukr-mova-ponomareva-2019-gdz.webp';
 import cover2019 from '../../../assets/images/covers/2-ukr-mova-ponomareva-vyd2019-gdz.webp';
-import { meta, sections, pagesCount } from '~/data/ponomareva-ukr-mova-2';
+import { meta } from '~/data/ponomareva-ukr-mova-2';
+import { sections, exercisesCount, updatedAt } from '~/data/ponomareva-ukr-mova-2-vpr';
 
 // Видання 2025. Інше видання — /2-klas/gdz-ukr-mova-ponomareva-2019/ (дві адреси з 22.12.2026, плашка EditionSwitch).
 // Дані обох видань — в одному data-файлі (sections / sections2019), генератор scripts/gdz/gen_ponomareva_ukr2.py.
+// Кнопка = вправа (з 25.12.2026): sections — з data-файлу «…-vpr», генератор scripts/gdz/gen_po_vpravah.py.
 ---
 
 <EditionBookPage
   title="ГДЗ українська мова 2 клас — Пономарьова 2025"
-  description="Повне ГДЗ до підручника «Українська мова та читання, 2 клас» (частина 1) Катерини Пономарьової, видання 2025 року. Звуки і букви, значення слова, частини мови, речення і текст — відповіді посторінково, з докладними поясненнями."
+  description="Повне ГДЗ до підручника «Українська мова та читання, 2 клас» (частина 1) Катерини Пономарьової, видання 2025 року. Звуки і букви, значення слова, частини мови, речення і текст — відповіді до кожної вправи на кожній сторінці, з докладними поясненнями."
   subject="Українська мова"
   author={meta.author}
   year={meta.year}
@@ -18,14 +20,13 @@ import { meta, sections, pagesCount } from '~/data/ponomareva-ukr-mova-2';
   city={meta.city}
   program={meta.program}
   grif={meta.grif}
-  updatedAt={meta.updatedAt}
+  updatedAt={updatedAt}
   cover={cover2025}
-  base="/images/2-klas/gdz-ukr-mova-ponomareva/2025"
+  base="/images/2-klas/gdz-ukr-mova-ponomareva/2025-vpr"
   sections={sections}
-  count={pagesCount}
-  countLabel="Сторінок"
-  noun="Стор."
-  altWord="на сторінці"
+  count={exercisesCount}
+  countLabel="Вправ"
+  paged
   current={{ label: 'Видання 2025 року', note: 'назва книжки у білій хмарі', cover: cover2025, href: '/2-klas/gdz-ukr-mova-ponomareva/' }}
   other={{ label: 'Видання 2019 року', note: 'назва книжки на білому аркуші з кульками', cover: cover2019, href: '/2-klas/gdz-ukr-mova-ponomareva-2019/' }}
   klas={2}

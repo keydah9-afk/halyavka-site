@@ -4,6 +4,7 @@
   (4 клас: основна адреса — видання 2026, `…-2021/` — видання 2021, рішення 15.12.2026;
   3 клас: основна — 2025, `…-2020/` — 2020, рішення 16.12.2026 — проп `klas={3}`).
   Над кнопками — EditionSwitch із посиланням на інше видання.
+  З 25.12.2026 — і для книг з ОДНИМ виданням (без current/other плашки немає).
   Сторінки книг лише передають сюди дані; вигляд один для всіх таких книг.
 */
 import type { ImageMetadata } from 'astro';
@@ -36,14 +37,18 @@ export interface Props {
   countLabel?: string;
   noun?: string;
   altWord?: string;
-  current: EditionRef;
-  other: EditionRef;
+  /** Плашка «інше видання» — лише якщо передано обидва поля; книга з одним виданням їх не передає. */
+  current?: EditionRef;
+  other?: EditionRef;
   prev?: { href: string; label: string };
   next?: { href: string; label: string };
   /** Клас для кнопки «Усі ГДЗ для N класу» (за замовчуванням 4 — книги 4 класу його не передають). */
   klas?: number;
   /** Підказка в плашці EditionSwitch замість «дивись рік видання». */
   hint?: string;
+  /** Книга «по вправах»: id = сторінка-номер (див. ExerciseGallery). */
+  paged?: boolean;
+  wideLabels?: boolean;
 }
 
 const p = Astro.props;
@@ -104,9 +109,9 @@ const pageSeoProps = {
       parts={parts}
     />
 
-    <EditionSwitch current={p.current} other={p.other} hint={p.hint} />
+    {p.current && p.other && <EditionSwitch current={p.current} other={p.other} hint={p.hint} />}
 
-    <ExerciseGallery id="gallery2" base={p.base} sections={p.sections} noun={p.noun} altWord={p.altWord} />
+    <ExerciseGallery id="gallery2" base={p.base} sections={p.sections} noun={p.noun} altWord={p.altWord} paged={p.paged} wideLabels={p.wideLabels} />
   </main>
 
   <div class="eb-actions">

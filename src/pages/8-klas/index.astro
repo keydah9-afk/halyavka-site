@@ -18,6 +18,8 @@ import coverUkrMovaZabolotnyi from '../../assets/images/covers/200/8-ukr-mova-za
 import coverUkrMovaOnatii from '../../assets/images/covers/200/8-ukr-mova-onatii-2025-gdz.webp';
 import coverEnglishKarpuk from '../../assets/images/covers/200/8-angl-mova-karpuk.webp';
 import coverHimiyaGrygorovych from '../../assets/images/covers/200/8-himiya-grygorovych-2025.webp';
+import coverFizykaBaryahtar from '../../assets/images/covers/200/8-fizyka-baryahtar-2025-gdz.webp';
+import coverFizykaZasekina from '../../assets/images/covers/200/8-fizyka-zasekina-2025-gdz.webp';
 
 // --- Обновленный массив books ---
 const books = [
@@ -31,14 +33,16 @@ const books = [
   { cover: coverUkrMovaZabolotnyi, subject: 'Українська мова', author: 'Заболотний', type: 'ГДЗ', href: '/8-klas/gdz-ukr-mova-zabolotnyi/' },
   { cover: coverUkrMovaOnatii, subject: 'Українська мова', author: 'Онатій', type: 'ГДЗ', href: '/8-klas/gdz-ukr-mova-onatii/' },
   { cover: coverEnglishKarpuk, subject: 'Англійська мова', author: 'Карпюк', type: 'ГДЗ', href: '/8-klas/gdz-english-karpuk/' },
-  { cover: coverHimiyaGrygorovych, subject: 'Хімія', author: 'Григорович', type: 'ГДЗ', href: '/8-klas/gdz-himiya-grygorovych/' }
+  { cover: coverHimiyaGrygorovych, subject: 'Хімія', author: 'Григорович', type: 'ГДЗ', href: '/8-klas/gdz-himiya-grygorovych/' },
+  { cover: coverFizykaBaryahtar, subject: 'Фізика', author: 'Бар’яхтар', type: 'ГДЗ', href: '/8-klas/gdz-fizyka-baryahtar/' },
+  { cover: coverFizykaZasekina, subject: 'Фізика', author: 'Засєкіна', type: 'ГДЗ', href: '/8-klas/gdz-fizyka-zasekina/' },
 ];
 
 const subjects = Array.from(new Set(books.map(b => b.subject)));
 
 const pageSeoProps = {
-  title: "ГДЗ 8 клас: Алгебра, Геометрія, Укр. мова - Відповіді",
-  description: "⭐ Готові домашні завдання (ГДЗ) для 8 класу. Відповіді до підручників з алгебри, української мови. Заходьте на ГДЗ Халявка та звіряйте домашню роботу за хвилину!",
+  title: "ГДЗ 8 клас: Алгебра, Геометрія, Фізика, Укр. мова - Відповіді",
+  description: "⭐ Готові домашні завдання (ГДЗ) для 8 класу. Відповіді до підручників з алгебри, фізики, української мови. Заходьте на ГДЗ Халявка та звіряйте домашню роботу за хвилину!",
   canonical: String(Astro.url.href),
   openGraph: { images: [{ url: image8Klas }], type: 'website', locale: 'uk_UA' },
   twitter: { card: 'summary_large_image' },

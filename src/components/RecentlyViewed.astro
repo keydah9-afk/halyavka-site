@@ -43,7 +43,7 @@
         const href = item.exercise
           ? `${item.url}#${item.exercise}`
           : item.url;
-        const label = item.exercise
+        const label = item.exercise && !/[a-z]/i.test(item.exercise) /* службові імена (kz-1, geo-1.5) не показуємо */
           ? `<b class="recently-viewed__num">№${item.exercise}</b> ${escapeHtml(item.title)}`
           : escapeHtml(item.title);
         return `<li><a href="${href}" class="recently-viewed__pill">${label}</a></li>`;

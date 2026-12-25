@@ -1,0 +1,28 @@
+---
+import EditionBookPage from '~/components/EditionBookPage.astro';
+import cover from '../../../assets/images/covers/4-ukr-mova-ponomareva-2026-ch2-gdz.webp';
+import { meta } from '~/data/ponomareva-ukr-mova-4';
+import { sections, exercisesCount, updatedAt } from '~/data/ponomareva-ukr-mova-4-ch2-vpr';
+
+// Видання 2026, частина 2 (частина 1 — /4-klas/gdz-ukr-mova-ponomareva/). Дані — scripts/gdz/gen_po_vpravah.py.
+---
+
+<EditionBookPage
+  title="ГДЗ українська мова 4 клас — Пономарьова 2 частина"
+  description="Повне ГДЗ до підручника «Українська мова, 4 клас, частина 2» Катерини Пономарьової та Любові Гайової, видання 2026 року. Числівник, займенник, дієслово, прислівник, речення і текст — відповіді до кожної вправи на кожній сторінці, з докладними поясненнями."
+  subject="Українська мова"
+  author={meta.author}
+  year={meta.year}
+  publisher={meta.publisher}
+  city={meta.city}
+  program={meta.program}
+  grif={meta.grif}
+  updatedAt={updatedAt}
+  cover={cover}
+  base="/images/4-klas/gdz-ukr-mova-ponomareva-ch2/2026-vpr"
+  sections={sections}
+  count={exercisesCount}
+  countLabel="Вправ"
+  paged
+  prev={{ href: '/4-klas/gdz-ukr-mova-ponomareva/', label: '← 1 частина' }}
+/>

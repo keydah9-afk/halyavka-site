@@ -12,11 +12,12 @@ import coverAlgebraMerzlyak from '../../assets/images/covers/200/9-algebra-merzl
 import coverAlgebraTarasenkova from '../../assets/images/covers/200/9-algebra-taras-2026.webp';
 import coverGeomIster from '../../assets/images/covers/200/9-geom-ister.webp';
 import coverGeomMerzlyak from '../../assets/images/covers/200/9-geom-merzlyak.webp';
-import coverFizBar from '../../assets/images/covers/200/9-fizyka-baryahtar.webp';
+import coverFizBar from '../../assets/images/covers/200/9-fizyka-baryahtar-2026-gdz.webp';
 import coverUkrMovaAvramenko from '../../assets/images/covers/200/9-ukr-mova-avram-2026.webp';
 import coverUkrMovaZabolotnyi from '../../assets/images/covers/200/9-ukr-mova-zabol-2026.webp';
 import coverUkrMovaOnatii from '../../assets/images/covers/200/9-ukr-mova-onatii-2026-gdz.webp';
 import coverEnglishKarpuk from '../../assets/images/covers/200/9-angl-mova-karpuk-2026-gdz.webp';
+import coverFizykaZasekina from '../../assets/images/covers/200/9-fizyka-zasekina-2026-gdz.webp';
 
 // --- Обновленный массив books ---
 const books = [
@@ -29,14 +30,15 @@ const books = [
   { cover: coverUkrMovaZabolotnyi, subject: 'Українська мова', author: 'Заболотний', type: 'ГДЗ', href: '/9-klas/gdz-ukr-mova-zabolotnyi/' },
   { cover: coverUkrMovaOnatii, subject: 'Українська мова', author: 'Онатій', type: 'ГДЗ', href: '/9-klas/gdz-ukr-mova-onatii/' },
   { cover: coverEnglishKarpuk, subject: 'Англійська мова', author: 'Карпюк', type: 'ГДЗ', href: '/9-klas/gdz-english-karpuk/' },
-  { cover: coverFizBar, subject: 'Фізика', author: 'Баряхтар', type: 'ГДЗ', href: '/9-klas/gdz-fizyka-baryahtar/' }
+  { cover: coverFizBar, subject: 'Фізика', author: 'Бар’яхтар', type: 'ГДЗ', href: '/9-klas/gdz-fizyka-baryahtar/' },
+  { cover: coverFizykaZasekina, subject: 'Фізика', author: 'Засєкіна', type: 'ГДЗ', href: '/9-klas/gdz-fizyka-zasekina/' },
 ];
 
 const subjects = Array.from(new Set(books.map(b => b.subject)));
 
 const pageSeoProps = {
   title: "ГДЗ 9 клас: Алгебра, Геометрія, Укр. мова, Фізика - Відповіді",
-  description: "⭐ Готові домашні завдання (ГДЗ) для 9 класу. Відповіді до підручників з алгебри, української мови. Заходьте на ГДЗ Халявка та звіряйте домашню роботу за хвилину!",
+  description: "⭐ Готові домашні завдання (ГДЗ) для 9 класу. Відповіді до підручників з алгебри, фізики, української мови. Заходьте на ГДЗ Халявка та звіряйте домашню роботу за хвилину!",
   canonical: String(Astro.url.href),
   openGraph: { images: [{ url: image8Klas }], type: 'website', locale: 'uk_UA' },
   twitter: { card: 'summary_large_image' },

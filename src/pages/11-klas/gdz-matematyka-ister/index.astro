@@ -1,0 +1,27 @@
+---
+import EditionBookPage from '~/components/EditionBookPage.astro';
+import cover from '../../../assets/images/covers/11-matem-ister-2019-gdz.webp';
+import { meta, sections, exercisesCount } from '~/data/ister-matematyka-11';
+
+// Дані генерує scripts/gdz/gen_fizyka_nove.py (25.12.2026).
+---
+
+<EditionBookPage
+  title="ГДЗ математика 11 клас — Істер"
+  description="Повне ГДЗ до підручника «Математика: алгебра і початки аналізу та геометрія» (рівень стандарту) для 11 класу Олександра Істера, Генеза, 2019. Показникова і логарифмічна функції, інтеграл, теорія ймовірностей, многогранники, тіла обертання, об'єми — усі вправи, тести й самостійні роботи з розв'язками."
+  subject="Математика"
+  author={meta.author}
+  year={meta.year}
+  publisher={meta.publisher}
+  city={meta.city}
+  program={meta.program}
+  grif={meta.grif}
+  updatedAt={meta.updatedAt}
+  cover={cover}
+  base="/images/11-klas/gdz-matematyka-ister"
+  sections={sections}
+  count={exercisesCount}
+  countLabel="Завдань"
+  wideLabels
+  klas={11}
+/>

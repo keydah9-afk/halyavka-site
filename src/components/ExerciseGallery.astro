@@ -36,9 +36,15 @@ export interface Props {
   crawlLinks?: boolean;
   // false — без власних рекламних слотів: їх ставить обгортка (EditionPicker — два видання на сторінці).
   ads?: boolean;
+  // Книги «по вправах», де нумерація на кожній сторінці починається знову (з 25.12.2026):
+  // id кнопки — «сторінка-номер» (5-3, 5-dopytlyvi). Перед номерами кожної сторінки стоїть
+  // мітка «с. 5», у переглядачі — «Стор. 5, № 3».
+  paged?: boolean;
+  // Довгі словесні підписи («Досліджуй», «Завдання на вибір») — кнопка на кілька клітинок сітки.
+  wideLabels?: boolean;
 }
 
-const { id, base, sections, povtorennya, noun = 'Вправа', altWord = 'до вправи', crawlLinks = false, ads: adsProp = true } = Astro.props;
+const { id, base, sections, povtorennya, noun = 'Вправа', altWord = 'до вправи', crawlLinks = false, ads: adsProp = true, paged = false, wideLabels = paged } = Astro.props;
 
 // Реклама: над кнопками і під переглядачем — крім заморожених хабів (src/utils/ads.ts).
 const ads = adsProp && adsAllowed(Astro.url.pathname);
@@ -66,11 +72,28 @@ const first = flat[0];
 // Словесним підписам («Стор. 7») слово «Вправа» не приклеюємо — той самий розбір, що в show().
 const firstLabel = allItems[0]?.label ?? '';
 const firstNamed = /^\d+(\.\d+)?$/.test(firstLabel);
-const firstCaption = firstNamed ? `${noun} ${firstLabel}` : firstLabel;
-const firstAlt = firstNamed ? `ГДЗ ${altWord} ${firstLabel}` : `ГДЗ, ${firstLabel}`;
+const pageOf = (itemId: string) => itemId.split('-')[0];
+const firstPaged = `Стор. ${pageOf(first)}, ${/^\d/.test(firstLabel) ? '№ ' : ''}${firstLabel}`;
+const firstCaption = paged ? firstPaged : firstNamed ? `${noun} ${firstLabel}` : firstLabel;
+const firstAlt = paged ? `ГДЗ, ${firstPaged}` : firstNamed ? `ГДЗ ${altWord} ${firstLabel}` : `ГДЗ, ${firstLabel}`;
+
+const btnClass = (label: string) => {
+  const n = wideLabels && !/^[\d.*№ ]+$/.test(label) ? label.length : 0;
+  return n > 18 ? 'ex-btn ex-w4' : n > 10 ? 'ex-btn ex-w3' : n > 4 ? 'ex-btn ex-w2' : 'ex-btn';
+};
+/** Номери теми, розкладені по сторінках (paged); інакше — одна група без мітки. */
+const groups = (numbers: ExItem[]) => {
+  const out: { page: string; items: { id: string; label: string }[] }[] = [];
+  for (const it of numbers.map(norm)) {
+    const page = paged ? pageOf(it.id) : '';
+    if (!out.length || out[out.length - 1].page !== page) out.push({ page, items: [] });
+    out[out.length - 1].items.push(it);
+  }
+  return out;
+};
 ---
 
-<div id={id} class:list={['ex-root', narrow && 'ex-root--narrow']}>
+<div id={id} class:list={['ex-root', narrow && 'ex-root--narrow', paged && 'ex-root--paged']}>
   {ads && <AdSlot slot="top" />}
   <div class="ex-toc">
     {sections.map((s) => (
@@ -85,14 +108,16 @@ const firstAlt = firstNamed ? `ГДЗ ${altWord} ${firstLabel}` : `ГДЗ, ${fir
                   <span>{t.title}</span>
                 </summary>
                 <div class="ex-grid">
-                  {t.numbers.map((raw) => {
-                    const it = norm(raw);
-                    return (
-                      crawlLinks
-                        ? <a href={`${base}/${it.id}.webp`} class="ex-btn" data-num={it.id} data-index={idxOf.get(it.id)}>{it.label}</a>
-                        : <button type="button" class="ex-btn" data-num={it.id} data-index={idxOf.get(it.id)}>{it.label}</button>
-                    );
-                  })}
+                  {groups(t.numbers).map((g) => (
+                    <>
+                      {g.page && <span class="ex-page">с. {g.page}</span>}
+                      {g.items.map((it) => (
+                        crawlLinks
+                          ? <a href={`${base}/${it.id}.webp`} class={btnClass(it.label)} data-num={it.id} data-index={idxOf.get(it.id)}>{it.label}</a>
+                          : <button type="button" class={btnClass(it.label)} data-num={it.id} data-index={idxOf.get(it.id)}>{it.label}</button>
+                      ))}
+                    </>
+                  ))}
                 </div>
               </details>
             ))}
@@ -141,7 +166,7 @@ const firstAlt = firstNamed ? `ГДЗ ${altWord} ${firstLabel}` : `ГДЗ, ${fir
           type="search"
           id={`${id}-search-input`}
           class="ex-search-input"
-          placeholder="Пошук за номером"
+          placeholder={paged ? 'Сторінка (або 5-3)' : 'Пошук за номером'}
           inputmode="numeric"
         />
         <button type="button" id={`${id}-search-button`} class="ex-ctrl" title="Знайти">🔍</button>
@@ -158,7 +183,7 @@ const firstAlt = firstNamed ? `ГДЗ ${altWord} ${firstLabel}` : `ГДЗ, ${fir
   {ads && <AdSlot slot="answer" />}
 </div>
 
-<script define:vars={{ id, base, flat, noun, altWord }}>
+<script define:vars={{ id, base, flat, noun, altWord, paged }}>
   function initEx() {
     const root = document.getElementById(id);
     if (!root || root.dataset.initialized === 'true') return;
@@ -204,8 +229,9 @@ const firstAlt = firstNamed ? `ГДЗ ${altWord} ${firstLabel}` : `ГДЗ, ${fir
       // У кнопок-рубрик підпис уже словесний («Стор. 253») — тоді «Вправа» не додаємо.
       const lbl = target.textContent;
       const named = /^\d+(\.\d+)?$/.test(lbl);
-      img.alt = named ? `ГДЗ ${altWord} ${lbl}` : `ГДЗ, ${lbl}`;
-      if (curNum) curNum.textContent = named ? noun + ' ' + lbl : lbl;
+      const pagedLbl = paged ? `Стор. ${String(num).split('-')[0]}, ${/^\d/.test(lbl) ? '№ ' : ''}${lbl}` : '';
+      img.alt = paged ? `ГДЗ, ${pagedLbl}` : named ? `ГДЗ ${altWord} ${lbl}` : `ГДЗ, ${lbl}`;
+      if (curNum) curNum.textContent = paged ? pagedLbl : named ? noun + ' ' + lbl : lbl;
       const det = target.closest('details');
       if (det && !det.open) det.open = true;
       if (window.history && window.history.replaceState) {
@@ -224,11 +250,21 @@ const firstAlt = firstNamed ? `ГДЗ ${altWord} ${firstLabel}` : `ГДЗ, ${fir
       if (i >= 0 && i < flat.length) show(flat[i], false);
     }
 
+    // Точний id, а якщо такого немає — перша кнопка «N-…»: сторінка в книгах «по вправах»
+    // (#136 → 136-1) і вправа, розбита на N-1/N-2. «5.3» і «5 3» у paged — те саме, що «5-3».
+    function resolve(raw) {
+      if (flatStr.includes(raw)) return raw;
+      const v = paged ? raw.replace(/[.,\s]+/g, '-') : raw;
+      if (flatStr.includes(v)) return v;
+      return flatStr.find((f) => f.startsWith(v + '-')) || null;
+    }
+
     function search() {
       const v = ((searchInput && searchInput.value) || '').trim();
       if (!v) return;
-      if (flatStr.includes(v)) {
-        show(v, true);
+      const found = resolve(v);
+      if (found) {
+        show(found, true);
         searchInput.value = '';
         searchInput.classList.remove('ex-search-err');
       } else {
@@ -281,8 +317,9 @@ const firstAlt = firstNamed ? `ГДЗ ${altWord} ${firstLabel}` : `ГДЗ, ${fir
     // Deep-link #N. Номер може бути з крапкою (1.10 в Істера) або з підпапкою
     // (dsr/dsr1-1), тому регекспу немає — досить перевірки «такий id справді є».
     const h = decodeURIComponent((window.location.hash || '').replace('#', '')).trim();
-    if (h && flatStr.includes(h)) {
-      show(h, true);
+    const target = h ? resolve(h) : null;
+    if (target) {
+      show(target, true);
     } else {
       const fb = root.querySelector('.ex-btn');
       if (fb) { fb.classList.add('is-active'); active = fb; }
@@ -369,6 +406,18 @@ const firstAlt = firstNamed ? `ГДЗ ${altWord} ${firstLabel}` : `ГДЗ, ${fir
     cursor: pointer;
     transition: background-color 0.12s, color 0.12s;
   }
+  .ex-w2 { grid-column: span 2; }
+  .ex-w3 { grid-column: span 3; }
+  .ex-w4 { grid-column: span 4; }
+  /* Мітка сторінки в книгах «по вправах»: завжди з початку рядка сітки */
+  .ex-page {
+    grid-column: 1;
+    align-self: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #c1121f;
+    white-space: nowrap;
+  }
   a.ex-btn { display: block; text-align: center; text-decoration: none; }
   .ex-btn:hover { background: #c1121f; color: #fff; border-color: #c1121f; }
   .ex-btn.is-active { background: #c1121f; color: #fff; border-color: #c1121f; }
@@ -434,7 +483,10 @@ const firstAlt = firstNamed ? `ГДЗ ${altWord} ${firstLabel}` : `ГДЗ, ${fir
     white-space: nowrap;
     padding-right: 0.2rem;
   }
+  /* «Стор. 27, Завдання на вибір» на телефоні — у два рядки, щоб не виштовхувати кнопки */
+  .ex-root--paged .ex-current { white-space: normal; line-height: 1.15; min-width: 0; }
   .ex-ctrl {
+    flex: none;
     background: #003049;
     color: #fff;
     height: 2.6rem;
@@ -461,6 +513,7 @@ const firstAlt = firstNamed ? `ГДЗ ${altWord} ${firstLabel}` : `ГДЗ, ${fir
   :global(.dark) .ex-para-title { color: #fdf0d5; }
   :global(.dark) .ex-topic { background: #001f30; border-color: #0b3a55; }
   :global(.dark) .ex-summary { color: #fdf0d5; }
+  :global(.dark) .ex-page { color: #ff6b6b; }
   :global(.dark) .ex-topic-count { background: #0b3a55; color: #cdd9e1; }
   :global(.dark) .ex-btn { background: #001f30; color: #fdf0d5; border-color: #0b3a55; }
   :global(.dark) .ex-btn:hover, :global(.dark) .ex-btn.is-active { background: #c1121f; color: #fff; border-color: #c1121f; }

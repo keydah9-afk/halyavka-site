@@ -1,0 +1,27 @@
+---
+import EditionBookPage from '~/components/EditionBookPage.astro';
+import cover from '../../../assets/images/covers/7-fizyka-zasekina-2024-gdz.webp';
+import { meta, sections, exercisesCount } from '~/data/zasekina-fizyka-7';
+
+// Дані генерує scripts/gdz/gen_fizyka_nove.py (25.12.2026).
+---
+
+<EditionBookPage
+  title="ГДЗ фізика 7 клас — Засєкіна 2024"
+  description="Повне ГДЗ до підручника «Фізика, 7 клас» Тетяни Засєкіної та Максима Гвоздецького, Освіта, 2024. Механічний рух, сила, тиск, механічна робота й енергія — усі рубрики «Досліджуй», «Думай», «Дій», розв'язані задачі, досліди, лабораторні роботи й «Перевір себе»."
+  subject="Фізика"
+  author={meta.author}
+  year={meta.year}
+  publisher={meta.publisher}
+  city={meta.city}
+  program={meta.program}
+  grif={meta.grif}
+  updatedAt={meta.updatedAt}
+  cover={cover}
+  base="/images/7-klas/gdz-fizyka-zasekina"
+  sections={sections}
+  count={exercisesCount}
+  countLabel="Завдань"
+  wideLabels
+  klas={7}
+/>

@@ -10,16 +10,17 @@ import BookSchema from '../../../components/BookSchema.astro';
 import GdzTracker from '../../../components/GdzTracker.astro';
 
 import coverImage from '../../../assets/images/covers/2-mat-zaika-2025-gdz.webp';
-import { meta, sections, pagesCount } from '~/data/zaika-matematyka-2';
+import { meta } from '~/data/zaika-matematyka-2';
+import { sections, exercisesCount, updatedAt } from '~/data/zaika-matematyka-2-vpr';
 
-// Посторінкова книга, видання 2025: генератор — scripts/gdz/gen_zaika_skvortsova_mat2.py.
+// Видання 2025, кнопка = вправа (з 25.12.2026): sections генерує scripts/gdz/gen_po_vpravah.py, meta — gen_zaika_skvortsova_mat2.py.
 
 const title = 'ГДЗ математика 2 клас — Заїка 2025';
 const author = meta.author;
 const year = meta.year;
 const subject = 'Математика';
 const description =
-  "Повне ГДЗ до підручника «Математика, 2 клас» Антоніни Заїки та Світлани Тарнавської, видання 2025 року. Додавання і віднімання в межах 100, таблиці множення і ділення, периметр, коло і круг, складені задачі, «Мої математичні успіхи» — відповіді посторінково, з докладними поясненнями й розв'язками.";
+  "Повне ГДЗ до підручника «Математика, 2 клас» Антоніни Заїки та Світлани Тарнавської, видання 2025 року. Додавання і віднімання в межах 100, таблиці множення і ділення, периметр, коло і круг, складені задачі, «Мої математичні успіхи» — відповіді до кожної вправи на кожній сторінці, з докладними поясненнями й розв'язками.";
 const typegdz = 'ГДЗ';
 
 const pageSeoProps = {
@@ -35,7 +36,7 @@ const pageSeoProps = {
   twitter: { card: 'summary_large_image' },
 };
 
-const galleryBasePath = '/images/2-klas/gdz-matematyka-zaika/2025';
+const galleryBasePath = '/images/2-klas/gdz-matematyka-zaika/2025-vpr';
 ---
 
 <PageLayout metadata={pageSeoProps}>
@@ -47,7 +48,7 @@ const galleryBasePath = '/images/2-klas/gdz-matematyka-zaika/2025';
     coverImage={coverImage}
     pageTitle={pageSeoProps.title}
     pageDescription={pageSeoProps.description}
-    dateModified={new Date(meta.updatedAt)}
+    dateModified={new Date(updatedAt)}
   />
 
   <main itemprop="mainContentOfPage" class="text-center">
@@ -62,13 +63,13 @@ const galleryBasePath = '/images/2-klas/gdz-matematyka-zaika/2025';
       publisher={meta.publisher}
       city={meta.city}
       program={meta.program}
-      count={pagesCount}
-      countLabel="Сторінок"
-      updatedAt={meta.updatedAt}
+      count={exercisesCount}
+      countLabel="Вправ"
+      updatedAt={updatedAt}
       grif={meta.grif}
     />
 
-    <ExerciseGallery id="gallery2" base={galleryBasePath} sections={sections} noun="Сторінка" altWord="до сторінки" />
+    <ExerciseGallery id="gallery2" base={galleryBasePath} sections={sections} paged />
   </main>
 
   <div class="flex flex-wrap justify-center gap-3 my-5">

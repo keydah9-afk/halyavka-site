@@ -10,14 +10,16 @@ import BookSchema from '~/components/BookSchema.astro';
 import GdzTracker from '~/components/GdzTracker.astro';
 
 import coverImage from '../../../assets/images/covers/3-matem-skvortsova-1-2025-gdz.webp';
-import { meta, sections, pagesCount } from '~/data/skvortsova-matematyka-3-ch1';
+import { meta } from '~/data/skvortsova-matematyka-3-ch1';
+import { sections, exercisesCount, updatedAt } from '~/data/skvortsova-matematyka-3-ch1-vpr';
 
 // Видання 2025 — поки що єдине на сайті, тому без EditionSwitch. Картинки в підпапці 2025/:
-// корінь папки вільний для видання 2020. Дані генерує scripts/gdz/gen_zaika_skvortsova_mat3.py.
+// корінь папки вільний для видання 2020. Кнопка = вправа (з 25.12.2026):
+// sections генерує scripts/gdz/gen_po_vpravah.py, meta — gen_zaika_skvortsova_mat3.py.
 const title = 'ГДЗ математика 3 клас — Скворцова 1 частина 2025';
 const subject = 'Математика';
 const description =
-  "Повне ГДЗ до підручника «Математика, 3 клас, частина 1» Світлани Скворцової та Оксани Онопрієнко, видання 2025 року. Таблиці множення і ділення, рівняння, частини цілого, взаємопов'язані величини, складені задачі — відповіді посторінково, з докладними поясненнями.";
+  "Повне ГДЗ до підручника «Математика, 3 клас, частина 1» Світлани Скворцової та Оксани Онопрієнко, видання 2025 року. Таблиці множення і ділення, рівняння, частини цілого, взаємопов'язані величини, складені задачі — відповіді до кожної вправи на кожній сторінці, з докладними поясненнями.";
 const parts = [{ label: '1 частина' }, { label: '2 частина', href: '/3-klas/gdz-matematyka-skvortsova-ch2/' }];
 
 const pageSeoProps = {
@@ -43,7 +45,7 @@ const pageSeoProps = {
     coverImage={coverImage}
     pageTitle={pageSeoProps.title}
     pageDescription={pageSeoProps.description}
-    dateModified={new Date(meta.updatedAt)}
+    dateModified={new Date(updatedAt)}
   />
 
   <main itemprop="mainContentOfPage" class="text-center">
@@ -58,14 +60,14 @@ const pageSeoProps = {
       publisher={meta.publisher}
       city={meta.city}
       program={meta.program}
-      count={pagesCount}
-      countLabel="Сторінок"
-      updatedAt={meta.updatedAt}
+      count={exercisesCount}
+      countLabel="Вправ"
+      updatedAt={updatedAt}
       grif={meta.grif}
       parts={parts}
     />
 
-    <ExerciseGallery id="gallery2" base="/images/3-klas/gdz-matematyka-skvortsova-ch1/2025" sections={sections} noun="Стор." altWord="на сторінці" />
+    <ExerciseGallery id="gallery2" base="/images/3-klas/gdz-matematyka-skvortsova-ch1/2025-vpr" sections={sections} paged />
   </main>
 
   <div class="flex flex-wrap justify-center gap-3 my-5">

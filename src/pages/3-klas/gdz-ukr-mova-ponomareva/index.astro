@@ -2,15 +2,17 @@
 import EditionBookPage from '~/components/EditionBookPage.astro';
 import cover2025 from '../../../assets/images/covers/3-ukr-mova-ponomareva-2025-gdz.webp';
 import cover2020 from '../../../assets/images/covers/3-ukr-mova-ponomareva-2020-gdz.webp';
-import { meta, sections, exercisesCount } from '~/data/ponomareva-ukr-mova-3';
+import { meta } from '~/data/ponomareva-ukr-mova-3';
+import { sections, exercisesCount, updatedAt } from '~/data/ponomareva-ukr-mova-3-vpr';
 
 // Видання 2025. Інше видання — /3-klas/gdz-ukr-mova-ponomareva-2020/ (дві адреси з 17.12.2026, плашка EditionSwitch).
 // Дані обох видань — в одному data-файлі (sections / sections2020), генератор scripts/gdz/gen_ponomareva_ukr3.py.
+// Кнопка = вправа (з 25.12.2026): sections — з data-файлу «…-vpr», генератор scripts/gdz/gen_po_vpravah.py.
 ---
 
 <EditionBookPage
   title="ГДЗ українська мова 3 клас — Пономарьова 2025"
-  description="Повне ГДЗ до підручника «Українська мова та читання, 3 клас» (частина 1) Катерини Пономарьової та Любові Гайової, видання 2025 року. Звуки і букви, значення і будова слова, частини мови, речення і текст — відповіді посторінково, з докладними поясненнями."
+  description="Повне ГДЗ до підручника «Українська мова та читання, 3 клас» (частина 1) Катерини Пономарьової та Любові Гайової, видання 2025 року. Звуки і букви, значення і будова слова, частини мови, речення і текст — відповіді до кожної вправи на кожній сторінці, з докладними поясненнями."
   subject="Українська мова"
   author={meta.author}
   year={meta.year}
@@ -18,14 +20,13 @@ import { meta, sections, exercisesCount } from '~/data/ponomareva-ukr-mova-3';
   city={meta.city}
   program={meta.program}
   grif={meta.grif}
-  updatedAt={meta.updatedAt}
+  updatedAt={updatedAt}
   cover={cover2025}
-  base="/images/3-klas/gdz-ukr-mova-ponomareva/2025"
+  base="/images/3-klas/gdz-ukr-mova-ponomareva/2025-vpr"
   sections={sections}
   count={exercisesCount}
-  countLabel="Сторінок"
-  noun="Стор."
-  altWord="на сторінці"
+  countLabel="Вправ"
+  paged
   current={{ label: 'Видання 2025 року', note: 'синя смуга «Нова українська школа» вгорі', cover: cover2025, href: '/3-klas/gdz-ukr-mova-ponomareva/' }}
   other={{ label: 'Видання 2020 року', note: 'гори й сонце на обкладинці', cover: cover2020, href: '/3-klas/gdz-ukr-mova-ponomareva-2020/' }}
   klas={3}

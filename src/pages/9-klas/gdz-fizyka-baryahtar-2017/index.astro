@@ -1,0 +1,39 @@
+---
+import EditionBookPage from '~/components/EditionBookPage.astro';
+import cover2026 from '../../../assets/images/covers/9-fizyka-baryahtar-2026-gdz.webp';
+import cover2017 from '../../../assets/images/covers/9-fizyka-baryahtar.webp';
+
+// Видання 2017: ті самі 61 скан, що стояли на /9-klas/gdz-fizyka-baryahtar/ до 25.12.2026 (картинки N.webp у корені папки).
+// Скан = сторінка розв'язника, а не вправа. Нове видання (2026) — на основній адресі.
+const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+const sections = [
+  {
+    rozdil: 'Фізика 9 клас (видання 2017 року)',
+    paragraphs: [{ title: '', topics: [
+      { title: 'Сторінки розв’язника 1–30', numbers: range(1, 30) },
+      { title: 'Сторінки розв’язника 31–61', numbers: range(31, 61) },
+    ] }],
+  },
+];
+---
+
+<EditionBookPage
+  title="ГДЗ фізика 9 клас — Бар’яхтар (видання 2017)"
+  description="ГДЗ до підручника «Фізика, 9 клас» за редакцією В. Бар’яхтара і С. Довгого, видання 2017 року: відповіді на контрольні запитання та розв'язки вправ. Магнітні, світлові та ядерні явища, механічні й електромагнітні хвилі, рух і взаємодія."
+  subject="Фізика"
+  author="В. Бар’яхтар, С. Довгий, Ф. Божинова, О. Кірюхіна"
+  year={2017}
+  publisher="Ранок"
+  city="Харків"
+  updatedAt="2026-12-25"
+  cover={cover2017}
+  base="/images/9-klas/gdz-fizyka-baryahtar"
+  sections={sections}
+  count={61}
+  countLabel="Сторінок"
+  noun="Стор."
+  altWord="на сторінці"
+  current={{ label: 'Видання 2017 року', note: 'три фото: супутник, годинник, літак', cover: cover2017, href: '/9-klas/gdz-fizyka-baryahtar-2017/' }}
+  other={{ label: 'Видання 2026 року', note: 'супутник на жовтій обкладинці', cover: cover2026, href: '/9-klas/gdz-fizyka-baryahtar/' }}
+  klas={9}
+/>

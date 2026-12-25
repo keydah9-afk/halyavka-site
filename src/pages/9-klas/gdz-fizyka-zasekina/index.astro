@@ -1,0 +1,27 @@
+---
+import EditionBookPage from '~/components/EditionBookPage.astro';
+import cover from '../../../assets/images/covers/9-fizyka-zasekina-2026-gdz.webp';
+import { meta, sections, exercisesCount } from '~/data/zasekina-fizyka-9';
+
+// Дані генерує scripts/gdz/gen_fizyka_nove.py (25.12.2026).
+---
+
+<EditionBookPage
+  title="ГДЗ фізика 9 клас — Засєкіна 2026"
+  description="Повне ГДЗ до підручника «Фізика, 9 клас» Тетяни Засєкіної, Максима Гвоздецького та Володимира Сіпія, Освіта, 2026. Рух зі змінною швидкістю, коливання і хвилі, електромагнітні, світлові та ядерні явища — розв'язані задачі, відповіді на запитання, дослідження й «Перевір себе»."
+  subject="Фізика"
+  author={meta.author}
+  year={meta.year}
+  publisher={meta.publisher}
+  city={meta.city}
+  program={meta.program}
+  grif={meta.grif}
+  updatedAt={meta.updatedAt}
+  cover={cover}
+  base="/images/9-klas/gdz-fizyka-zasekina"
+  sections={sections}
+  count={exercisesCount}
+  countLabel="Завдань"
+  wideLabels
+  klas={9}
+/>
