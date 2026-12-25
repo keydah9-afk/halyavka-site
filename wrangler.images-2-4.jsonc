@@ -1,0 +1,16 @@
+// Второй воркер картинок: /images/2-klas/, /3-klas/, /4-klas/ (с 25.12.2026 — лимит 100 тыс. файлов на воркер).
+// Устройство то же, что у wrangler.images.jsonc; каталог собирает scripts/workers.sh images (список классов — SPLIT там же).
+// Маршруты halyavka.net/images/{2,3,4}-klas/* сильнее, чем halyavka.net/images/* первого воркера.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "halyavka-images-2-4",
+  "account_id": "016884b36b0f6f68649f04bf2d661fc8",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./.images-root-2-4",
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "workers_dev": false,
+  "preview_urls": false
+}

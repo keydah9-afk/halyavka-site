@@ -20,5 +20,6 @@ scripts/deploy.local.env
 
 # Воркеры Cloudflare: зеркало картинок для halyavka-images (жёсткие ссылки на public/images), старые картинки только с сервера, кеш wrangler
 .images-root/
+.images-root-2-4/
 .images-legacy/
 .wrangler/

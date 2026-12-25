@@ -3,7 +3,7 @@
 //
 //   node scripts/check-workers.mjs pages  <base>   каждый файл dist/ (кроме картинок): 200 и байт в байт как локальный;
 //                                                  плюс особые адреса: без слеша → 301, нет файла → 404
-//   node scripts/check-workers.mjs images <base>   каждый файл .images-root/images: 200 (HEAD), у каждого 20-го — тот же размер (GET)
+//   node scripts/check-workers.mjs images <base> [каталог…]   каждый файл зеркал (по умолчанию .images-root и .images-root-2-4): 200 (HEAD), у каждого 20-го — тот же размер (GET)
 //
 // base — https://halyavka.ztrmnn.workers.dev, https://halyavka-images.ztrmnn.workers.dev или https://halyavka.net (после запуска).
 // Расхождения — в .wrangler/check-<вид>.tsv (адрес, что ждали, что пришло).
@@ -11,7 +11,7 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir, stat, mkdir, writeFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 
-const [kind, base] = process.argv.slice(2);
+const [kind, base, ...roots] = process.argv.slice(2);
 if (!['pages', 'images'].includes(kind) || !base) {
   console.error('использование: check-workers.mjs pages|images <base>');
   process.exit(2);
@@ -99,16 +99,24 @@ if (kind === 'pages') {
   }
   console.log(`особых адресов: ${special.length}`);
 } else {
-  const rootDir = join(ROOT, '.images-root');
   const items = [];
-  for await (const f of walk(join(rootDir, 'images'))) {
-    items.push({ url: '/' + enc(relative(rootDir, f).split(sep).join('/')), size: (await stat(f)).size });
+  for (const r of roots.length ? roots : ['.images-root', '.images-root-2-4']) {
+    const rootDir = join(ROOT, r);
+    const store = r.replace(/^\.images-root-?/, '') || 'main'; // заголовок X-Images-Store из _headers
+    for await (const f of walk(join(rootDir, 'images'))) {
+      items.push({ url: '/' + enc(relative(rootDir, f).split(sep).join('/')), size: (await stat(f)).size, store });
+    }
   }
-  console.log(`картинок: ${items.length}`);
+  // CHECK_SHARD=0/2, 1/2 — части в параллельных процессах; больше ~160 запросов сразу (CHECK_POOL) забивают канал Мака
+  const [part, parts] = (process.env.CHECK_SHARD ?? '0/1').split('/').map(Number);
+  const mine = items.filter((_, i) => i % parts === part);
+  console.log(`картинок: ${mine.length} из ${items.length}`);
   // у всех — код (HEAD); размер — у каждой 20-й (GET: на HEAD Cloudflare не присылает Content-Length)
-  await pool(items.map((it, i) => ({ ...it, full: i % 20 === 0 })), 48, async ({ url, size, full }) => {
+  await pool(mine.map((it, i) => ({ ...it, full: i % 20 === 0 })), Number(process.env.CHECK_POOL ?? 64), async ({ url, size, full, store }) => {
     const res = await req(url, full ? 'GET' : 'HEAD');
     if (res.status !== 200) return bad.push([url, 200, res.status]);
+    const from = res.headers.get('x-images-store');
+    if (from !== store) bad.push([url, `воркер ${store}`, `воркер ${from}`]);
     if (full) {
       const len = (await res.arrayBuffer()).byteLength;
       if (len !== size) bad.push([url, `размер ${size}`, `размер ${len}`]);
@@ -119,7 +127,7 @@ if (kind === 'pages') {
 }
 
 await mkdir(join(ROOT, '.wrangler'), { recursive: true });
-const out = join(ROOT, '.wrangler', `check-${kind}.tsv`);
+const out = join(ROOT, '.wrangler', `check-${kind}${process.env.CHECK_SHARD ? '-' + process.env.CHECK_SHARD[0] : ''}.tsv`);
 await writeFile(out, bad.map((r) => r.join('\t')).join('\n') + (bad.length ? '\n' : ''));
 console.log(bad.length ? `РАСХОЖДЕНИЙ: ${bad.length} — ${out}` : 'ИТОГ: всё сходится');
 process.exit(bad.length ? 1 : 0);

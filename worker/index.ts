@@ -6,7 +6,7 @@
 //   - нет такого файла → 404 со страницей «не знайдено» (public/404.html; её же статика отдаёт сама для /x/ без файла —
 //     not_found_handling: "404-page" в wrangler.jsonc).
 //   - остальное — файл как есть.
-// Картинки /images/… отдаёт отдельный воркер halyavka-images (маршрут halyavka.net/images/* сильнее halyavka.net/*),
+// Картинки /images/… отдают воркеры halyavka-images и halyavka-images-2-4 (маршруты halyavka.net/images/… сильнее halyavka.net/*),
 // www.halyavka.net → 301 на halyavka.net делает воркер halyavka-www (worker/www.ts).
 // На *.workers.dev (проверка до запуска) у ответов кода — X-Robots-Tag: noindex.
 

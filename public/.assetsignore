@@ -1,4 +1,4 @@
-# Для воркера сайта (wrangler.jsonc): картинки отдаёт отдельный воркер halyavka-images
+# Для воркера сайта (wrangler.jsonc): картинки отдают отдельные воркеры halyavka-images и halyavka-images-2-4
 images/
 .DS_Store
 ._*

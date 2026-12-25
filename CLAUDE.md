@@ -3,6 +3,8 @@
 **С 14.11.2026 сайт отдают воркеры Cloudflare, а не сервер Hetzner MC60** (`ЗАПУСК-WORKERS.md`).
 Страницы — push в master (GitHub Actions → воркер `halyavka`, когда в репозитории задана переменная `HOSTING=workers`).
 **Новые картинки — `bash scripts/workers.sh images --go` с этого Мака; `sync-images.sh` и `deploy.sh` (rsync на сервер) живой сайт больше не меняют.**
+Картинки лежат в двух воркерах (лимит Cloudflare — 100 000 файлов на воркер): 2–4 классы — `halyavka-images-2-4`, остальное — `halyavka-images`.
+Команда одна на оба; если менялся только один — `images-2-4 --go` или `images-main --go`. Адреса `/images/…` от этого не зависят.
 
 - Запуск: `pnpm dev --port 4399` (см. `.claude/launch.json`). Билд: `pnpm build`.
 - Стек: Astro + Tailwind (`darkMode: 'class'`), View Transitions (`astro:page-load` в скриптах компонентов).
