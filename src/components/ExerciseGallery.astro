@@ -93,7 +93,7 @@ const groups = (numbers: ExItem[]) => {
 };
 ---
 
-<div id={id} class:list={['ex-root', narrow && 'ex-root--narrow', paged && 'ex-root--paged']}>
+<div id={id} class:list={['ex-root', narrow && 'ex-root--narrow', wideLabels && 'ex-root--wrap']}>
   {ads && <AdSlot slot="top" />}
   <div class="ex-toc">
     {sections.map((s) => (
@@ -484,7 +484,7 @@ const groups = (numbers: ExItem[]) => {
     padding-right: 0.2rem;
   }
   /* «Стор. 27, Завдання на вибір» на телефоні — у два рядки, щоб не виштовхувати кнопки */
-  .ex-root--paged .ex-current { white-space: normal; line-height: 1.15; min-width: 0; }
+  .ex-root--wrap .ex-current { white-space: normal; line-height: 1.15; min-width: 0; }
   .ex-ctrl {
     flex: none;
     background: #003049;

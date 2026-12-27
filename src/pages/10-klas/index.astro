@@ -15,6 +15,9 @@ import coverMatematykaMerzlyak from '../../assets/images/covers/200/10-matematyk
 import coverEnglishKarpuk from '../../assets/images/covers/200/10-angl-mova-karpuk-2018-gdz.webp';
 import coverFizykaBaryahtar from '../../assets/images/covers/200/10-fizyka-baryahtar-2018-gdz.webp';
 import coverFizykaZasekina from '../../assets/images/covers/200/10-fizyka-zasekina-2018-gdz.webp';
+import coverHimiyaGrygorovych from '../../assets/images/covers/200/10-himiya-grygorovych-2018-gdz.webp';
+import coverHimiyaYaroshenko from '../../assets/images/covers/200/10-himiya-yaroshenko-2018-gdz.webp';
+import coverHimiyaSavchyn from '../../assets/images/covers/200/10-himiya-savchyn-2018-gdz.webp';
 
 // --- Обновленный массив books ---
 const books = [
@@ -26,13 +29,16 @@ const books = [
   { cover: coverEnglishKarpuk, subject: 'Англійська мова', author: 'Карпюк', type: 'ГДЗ', href: '/10-klas/gdz-english-karpuk/' },
   { cover: coverFizykaBaryahtar, subject: 'Фізика', author: 'Бар’яхтар', type: 'ГДЗ', href: '/10-klas/gdz-fizyka-baryahtar/' },
   { cover: coverFizykaZasekina, subject: 'Фізика', author: 'Засєкіна', type: 'ГДЗ', href: '/10-klas/gdz-fizyka-zasekina/' },
+  { cover: coverHimiyaGrygorovych, subject: 'Хімія', author: 'Григорович', type: 'ГДЗ', href: '/10-klas/gdz-himiya-grygorovych/' },
+  { cover: coverHimiyaYaroshenko, subject: 'Хімія', author: 'Ярошенко', type: 'ГДЗ', href: '/10-klas/gdz-himiya-yaroshenko/' },
+  { cover: coverHimiyaSavchyn, subject: 'Хімія', author: 'Савчин', type: 'ГДЗ', href: '/10-klas/gdz-himiya-savchyn/' },
 ];
 
 const subjects = Array.from(new Set(books.map(b => b.subject)));
 
 const pageSeoProps = {
-  title: "ГДЗ 10 клас: Математика, Алгебра, Фізика, Укр. мова - Відповіді",
-  description: "⭐ Готові домашні завдання (ГДЗ) для 10 класу. Відповіді до підручників з математики, алгебри, фізики, української та англійської мови. Заходьте на ГДЗ Халявка та звіряйте домашню роботу за хвилину!",
+  title: "ГДЗ 10 клас: Математика, Алгебра, Фізика, Хімія, Укр. мова - Відповіді",
+  description: "⭐ Готові домашні завдання (ГДЗ) для 10 класу. Відповіді до підручників з математики, алгебри, фізики, хімії, української та англійської мови. Заходьте на ГДЗ Халявка та звіряйте домашню роботу за хвилину!",
   canonical: String(Astro.url.href),
   openGraph: { images: [{ url: image8Klas }], type: 'website', locale: 'uk_UA' },
   twitter: { card: 'summary_large_image' },

@@ -89,4 +89,16 @@ export const NARROW_VIEWER_BASES = new Set<string>([
   '/images/10-klas/gdz-fizyka-zasekina',
   '/images/11-klas/gdz-fizyka-zasekina',
   '/images/11-klas/gdz-matematyka-ister',
+  // 27.12.2026: хімія 7–11 (gen_himiya.py)
+  '/images/7-klas/gdz-himiya-grygorovych',
+  '/images/7-klas/gdz-himiya-yaroshenko',
+  '/images/8-klas/gdz-himiya-yaroshenko',
+  '/images/9-klas/gdz-himiya-grygorovych',
+  '/images/9-klas/gdz-himiya-yaroshenko',
+  '/images/10-klas/gdz-himiya-grygorovych',
+  '/images/10-klas/gdz-himiya-yaroshenko',
+  '/images/10-klas/gdz-himiya-savchyn',
+  '/images/11-klas/gdz-himiya-grygorovych',
+  '/images/11-klas/gdz-himiya-yaroshenko',
+  '/images/11-klas/gdz-himiya-savchyn',
 ]);

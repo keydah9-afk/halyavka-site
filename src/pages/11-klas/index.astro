@@ -12,6 +12,9 @@ import coverEnglishKarpuk from '../../assets/images/covers/200/11-angl-mova-karp
 import coverFizykaBaryahtar from '../../assets/images/covers/200/11-fizyka-baryahtar-2019-gdz.webp';
 import coverFizykaZasekina from '../../assets/images/covers/200/11-fizyka-zasekina-2019-gdz.webp';
 import coverMatematykaIster from '../../assets/images/covers/200/11-matem-ister-2019-gdz.webp';
+import coverHimiyaGrygorovych from '../../assets/images/covers/200/11-himiya-grygorovych-2019-gdz.webp';
+import coverHimiyaYaroshenko from '../../assets/images/covers/200/11-himiya-yaroshenko-2019-gdz.webp';
+import coverHimiyaSavchyn from '../../assets/images/covers/200/11-himiya-savchyn-2019-gdz.webp';
 
 const books = [
   { cover: coverUkrMovaAvramenko, subject: 'Українська мова', author: 'Авраменко', type: 'ГДЗ', href: '/11-klas/gdz-ukr-mova-avramenko/' },
@@ -19,11 +22,14 @@ const books = [
   { cover: coverFizykaBaryahtar, subject: 'Фізика', author: 'Бар’яхтар', type: 'ГДЗ', href: '/11-klas/gdz-fizyka-baryahtar/' },
   { cover: coverFizykaZasekina, subject: 'Фізика', author: 'Засєкіна', type: 'ГДЗ', href: '/11-klas/gdz-fizyka-zasekina/' },
   { cover: coverMatematykaIster, subject: 'Математика', author: 'Істер', type: 'ГДЗ', href: '/11-klas/gdz-matematyka-ister/' },
+  { cover: coverHimiyaGrygorovych, subject: 'Хімія', author: 'Григорович', type: 'ГДЗ', href: '/11-klas/gdz-himiya-grygorovych/' },
+  { cover: coverHimiyaYaroshenko, subject: 'Хімія', author: 'Ярошенко', type: 'ГДЗ', href: '/11-klas/gdz-himiya-yaroshenko/' },
+  { cover: coverHimiyaSavchyn, subject: 'Хімія', author: 'Савчин', type: 'ГДЗ', href: '/11-klas/gdz-himiya-savchyn/' },
 ];
 
 const pageSeoProps = {
-  title: "ГДЗ 11 клас: Математика, Фізика, Укр. мова, Англ. мова - Відповіді",
-  description: "⭐ Готові домашні завдання (ГДЗ) для 11 класу. Відповіді до підручників з математики, фізики, української та англійської мови. Заходьте на ГДЗ Халявка та звіряйте домашню роботу за хвилину!",
+  title: "ГДЗ 11 клас: Математика, Фізика, Хімія, Укр. мова - Відповіді",
+  description: "⭐ Готові домашні завдання (ГДЗ) для 11 класу. Відповіді до підручників з математики, фізики, хімії, української та англійської мови. Заходьте на ГДЗ Халявка та звіряйте домашню роботу за хвилину!",
   canonical: String(Astro.url.href),
   openGraph: { images: [{ url: image11Klas }], type: 'website', locale: 'uk_UA' },
   twitter: { card: 'summary_large_image' },

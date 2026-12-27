@@ -1,0 +1,29 @@
+---
+import EditionBookPage from '~/components/EditionBookPage.astro';
+import cover from '../../../assets/images/covers/7-himiya-yaroshenko-2024-gdz.webp';
+import { meta, sections, exercisesCount } from '~/data/yaroshenko-himiya-7';
+
+// Дані генерує scripts/gdz/gen_himiya.py (27.12.2026).
+---
+
+<EditionBookPage
+  title="ГДЗ хімія 7 клас — Ярошенко 2024"
+  description="Повне ГДЗ до підручника «Хімія» для 7 класу Ольги Ярошенко та Тетяни Коршевнюк, Оріон, 2024 (НУШ). Перші кроки в хімії, хімічні елементи і сполуки, речовини та суміші, фізичні й хімічні явища — відповіді на всі завдання параграфів, дослідження і самооцінювання."
+  subject="Хімія"
+  author={meta.author}
+  year={meta.year}
+  publisher={meta.publisher}
+  city={meta.city}
+  program={meta.program}
+  grif={meta.grif}
+  updatedAt={meta.updatedAt}
+  cover={cover}
+  base="/images/7-klas/gdz-himiya-yaroshenko"
+  sections={sections}
+  count={exercisesCount}
+  countLabel="Завдань"
+  noun="Завдання"
+  altWord="до завдання"
+  wideLabels
+  klas={7}
+/>

@@ -1,0 +1,29 @@
+---
+import EditionBookPage from '~/components/EditionBookPage.astro';
+import cover from '../../../assets/images/covers/9-himiya-yaroshenko-2026-gdz.webp';
+import { meta, sections, exercisesCount } from '~/data/yaroshenko-himiya-9';
+
+// Дані генерує scripts/gdz/gen_himiya.py (27.12.2026).
+---
+
+<EditionBookPage
+  title="ГДЗ хімія 9 клас — Ярошенко 2026"
+  description="Повне ГДЗ до підручника «Хімія» для 9 класу Ольги Ярошенко та Тетяни Коршевнюк, Оріон, 2026 (НУШ). Розчинність речовин і розчини, реакції в розчинах, органічні речовини — розв’язки завдань параграфів, відповіді на запитання, дослідження і самооцінювання."
+  subject="Хімія"
+  author={meta.author}
+  year={meta.year}
+  publisher={meta.publisher}
+  city={meta.city}
+  program={meta.program}
+  grif={meta.grif}
+  updatedAt={meta.updatedAt}
+  cover={cover}
+  base="/images/9-klas/gdz-himiya-yaroshenko"
+  sections={sections}
+  count={exercisesCount}
+  countLabel="Завдань"
+  noun="Завдання"
+  altWord="до завдання"
+  wideLabels
+  klas={9}
+/>

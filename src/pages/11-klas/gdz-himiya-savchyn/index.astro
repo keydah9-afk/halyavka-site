@@ -1,0 +1,29 @@
+---
+import EditionBookPage from '~/components/EditionBookPage.astro';
+import cover from '../../../assets/images/covers/11-himiya-savchyn-2019-gdz.webp';
+import { meta, sections, exercisesCount } from '~/data/savchyn-himiya-11';
+
+// Дані генерує scripts/gdz/gen_himiya.py (27.12.2026).
+---
+
+<EditionBookPage
+  title="ГДЗ хімія 11 клас — Савчин"
+  description="Повне ГДЗ до підручника «Хімія» (рівень стандарту) для 11 класу Марії Савчин, Грамота, 2019. Періодичний закон, хімічний зв’язок, хімічні реакції, неорганічні речовини — розв’язки завдань параграфів, лабораторні досліди, проєкти і практичні роботи."
+  subject="Хімія"
+  author={meta.author}
+  year={meta.year}
+  publisher={meta.publisher}
+  city={meta.city}
+  program={meta.program}
+  grif={meta.grif}
+  updatedAt={meta.updatedAt}
+  cover={cover}
+  base="/images/11-klas/gdz-himiya-savchyn"
+  sections={sections}
+  count={exercisesCount}
+  countLabel="Завдань"
+  noun="Завдання"
+  altWord="до завдання"
+  wideLabels
+  klas={11}
+/>

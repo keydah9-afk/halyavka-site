@@ -33,6 +33,7 @@
 | `gen_zab8.py` (`--copy`) | `файлы/сделано/укр мова 8 клас Заболотний/зміст.html` | `src/data/zabolotnyi-ukr-mova-8.ts` (583 вправи + 21 рубрика = 689 картинок у `2025/`) |
 | `gen_po_vpravah.py` (`--copy`) | `файлы/peredelat zmist/<книга>/зміст за номерами.html` + `фото-вправи/` | `src/data/*-vpr.ts` — 10 книг «кнопка = вправа», id = `сторінка-номер` (проп `paged`) |
 | `gen_fizyka_nove.py` (`--copy`) | `файлы/NOVE/<книга>/зміст.html` + `фото/` | фізика 7–11 Бар'яхтар/Засєкіна, `ister-matematyka-11.ts` |
+| `gen_himiya.py` (`--copy`) | `файлы/**/хімія <N> клас <автор>/зміст.html` + `фото/` | `{grygorovych,yaroshenko,savchyn}-himiya-<N>.ts` — 11 книг; 8 Григорович не тут |
 
 Шляхи до зміста і до `public` зашиті константами вгорі кожного скрипта.
 Запуск: `python3 scripts/gdz/gen_geom8.py` — скрипт друкує звірку і перезаписує data-файл.

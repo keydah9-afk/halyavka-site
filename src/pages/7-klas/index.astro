@@ -25,6 +25,8 @@ import coverMitchell from '../../assets/images/covers/200/7-angl-mova-mitchell.w
 import coverKostaEng from '../../assets/images/covers/200/7-angl-mova-kosta.webp';
 import coverFizykaBaryahtar from '../../assets/images/covers/200/7-fizyka-baryahtar-2024-gdz.webp';
 import coverFizykaZasekina from '../../assets/images/covers/200/7-fizyka-zasekina-2024-gdz.webp';
+import coverHimiyaGrygorovych from '../../assets/images/covers/200/7-himiya-grygorovych-2024-gdz.webp';
+import coverHimiyaYaroshenko from '../../assets/images/covers/200/7-himiya-yaroshenko-2024-gdz.webp';
 
 // --- Обновленный массив books ---
 const books = [
@@ -46,13 +48,15 @@ const books = [
   { cover: coverKostaEng, subject: 'Англійська мова', author: 'Коста', type: 'ГДЗ', href: '/7-klas/gdz-english-kosta/' },
   { cover: coverFizykaBaryahtar, subject: 'Фізика', author: 'Бар’яхтар', type: 'ГДЗ', href: '/7-klas/gdz-fizyka-baryahtar/' },
   { cover: coverFizykaZasekina, subject: 'Фізика', author: 'Засєкіна', type: 'ГДЗ', href: '/7-klas/gdz-fizyka-zasekina/' },
+  { cover: coverHimiyaGrygorovych, subject: 'Хімія', author: 'Григорович', type: 'ГДЗ', href: '/7-klas/gdz-himiya-grygorovych/' },
+  { cover: coverHimiyaYaroshenko, subject: 'Хімія', author: 'Ярошенко', type: 'ГДЗ', href: '/7-klas/gdz-himiya-yaroshenko/' },
 ];
 
 const subjects = Array.from(new Set(books.map(b => b.subject)));
 
 const pageSeoProps = {
-  title: "ГДЗ 7 клас: Алгебра, Геометрія, Фізика, Укр. мова - Відповіді",
-  description: "⭐ Готові домашні завдання (ГДЗ) для 7 класу. Відповіді до підручників з алгебри, фізики, української мови. Заходьте на ГДЗ Халявка та звіряйте домашню роботу за хвилину!",
+  title: "ГДЗ 7 клас: Алгебра, Геометрія, Фізика, Хімія, Укр. мова - Відповіді",
+  description: "⭐ Готові домашні завдання (ГДЗ) для 7 класу. Відповіді до підручників з алгебри, фізики, хімії, української мови. Заходьте на ГДЗ Халявка та звіряйте домашню роботу за хвилину!",
   canonical: String(Astro.url.href),
   openGraph: { images: [{ url: image7Klas }], type: 'website', locale: 'uk_UA' },
   twitter: { card: 'summary_large_image' },
