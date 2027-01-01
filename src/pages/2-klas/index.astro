@@ -11,14 +11,42 @@ import coverMatLystopad from '../../assets/images/covers/200/2-matem-lystopad-gd
 import coverMatZaika from '../../assets/images/covers/200/2-mat-zaika-2025-gdz.webp';
 import coverMatSkvortsova from '../../assets/images/covers/200/2-mat-skvortsova-2025-gdz.webp';
 import coverUkrPonomareva from '../../assets/images/covers/200/2-ukr-mova-ponomareva-2019-gdz.webp';
+import cMatGis from '../../assets/images/covers/200/2-mat-gis-2025-gdz.webp';
+import cMatKozak from '../../assets/images/covers/200/2-mat-kozak-2025-gdz.webp';
+import cMatLogachevska from '../../assets/images/covers/200/2-mat-logachevska-2025-gdz.webp';
+import cUkrMovaIshchenkoCh1 from '../../assets/images/covers/200/2-ukr-mova-ishchenko-ch1-2025-gdz.webp';
+import cUkrMovaIshchenkoCh2 from '../../assets/images/covers/200/2-ukr-mova-ishchenko-ch2-2025-gdz.webp';
+import cUkrMovaBolshakovaCh1 from '../../assets/images/covers/200/2-ukr-mova-bolshakova-ch1-2025-gdz.webp';
+import cUkrMovaBolshakovaCh2 from '../../assets/images/covers/200/2-ukr-mova-bolshakova-ch2-2025-gdz.webp';
+import cUkrMovaVashulenko from '../../assets/images/covers/200/2-ukr-mova-vashulenko-2025-gdz.webp';
+import cUkrMovaZahariychuk from '../../assets/images/covers/200/2-ukr-mova-zahariychuk-2025-gdz.webp';
+import cUkrMovaKravtsova from '../../assets/images/covers/200/2-ukr-mova-kravtsova-2025-gdz.webp';
+import cUkrMovaNaumchukCh1 from '../../assets/images/covers/200/2-ukr-mova-naumchuk-ch1-2025-gdz.webp';
+import cUkrMovaNaumchukCh2 from '../../assets/images/covers/200/2-ukr-mova-naumchuk-ch2-2025-gdz.webp';
+import cUkrMovaOstapenkoCh1 from '../../assets/images/covers/200/2-ukr-mova-ostapenko-ch1-2025-gdz.webp';
+import cUkrMovaOstapenkoCh2 from '../../assets/images/covers/200/2-ukr-mova-ostapenko-ch2-2025-gdz.webp';
 
 const books = [
   // 2. Используем импортированные объекты вместо строк
   { cover: coverMatLystopad, subject: 'Математика', author: 'Листопад', type: 'ГДЗ', href: '/2-klas/gdz-matematyka-lystopad/' },
   { cover: coverMatZaika, subject: 'Математика', author: 'Заїка', type: 'ГДЗ', href: '/2-klas/gdz-matematyka-zaika/' },
   { cover: coverMatSkvortsova, subject: 'Математика', author: 'Скворцова', type: 'ГДЗ', href: '/2-klas/gdz-matematyka-skvortsova/' },
-  
-  { cover: coverUkrPonomareva, subject: 'Українська мова', author: 'Пономарева', type: 'ГДЗ', href: '/2-klas/gdz-ukr-mova-ponomareva/' }
+  { cover: cMatGis, subject: 'Математика', author: 'Гісь', type: 'ГДЗ', href: '/2-klas/gdz-matematyka-gis/' },
+  { cover: cMatKozak, subject: 'Математика', author: 'Козак', type: 'ГДЗ', href: '/2-klas/gdz-matematyka-kozak/' },
+  { cover: cMatLogachevska, subject: 'Математика', author: 'Логачевська', type: 'ГДЗ', href: '/2-klas/gdz-matematyka-logachevska/' },
+
+  { cover: coverUkrPonomareva, subject: 'Українська мова', author: 'Пономарева', type: 'ГДЗ', href: '/2-klas/gdz-ukr-mova-ponomareva/' },
+  { cover: cUkrMovaIshchenkoCh1, subject: 'Українська мова', author: 'Іщенко 1 частина', type: 'ГДЗ', href: '/2-klas/gdz-ukr-mova-ishchenko-ch1/' },
+  { cover: cUkrMovaIshchenkoCh2, subject: 'Українська мова', author: 'Іщенко 2 частина', type: 'ГДЗ', href: '/2-klas/gdz-ukr-mova-ishchenko-ch2/' },
+  { cover: cUkrMovaBolshakovaCh1, subject: 'Українська мова', author: 'Большакова 1 частина', type: 'ГДЗ', href: '/2-klas/gdz-ukr-mova-bolshakova-ch1/' },
+  { cover: cUkrMovaBolshakovaCh2, subject: 'Українська мова', author: 'Большакова 2 частина', type: 'ГДЗ', href: '/2-klas/gdz-ukr-mova-bolshakova-ch2/' },
+  { cover: cUkrMovaVashulenko, subject: 'Українська мова', author: 'Вашуленко', type: 'ГДЗ', href: '/2-klas/gdz-ukr-mova-vashulenko/' },
+  { cover: cUkrMovaZahariychuk, subject: 'Українська мова', author: 'Захарійчук', type: 'ГДЗ', href: '/2-klas/gdz-ukr-mova-zahariychuk/' },
+  { cover: cUkrMovaKravtsova, subject: 'Українська мова', author: 'Кравцова', type: 'ГДЗ', href: '/2-klas/gdz-ukr-mova-kravtsova/' },
+  { cover: cUkrMovaNaumchukCh1, subject: 'Українська мова', author: 'Наумчук 1 частина', type: 'ГДЗ', href: '/2-klas/gdz-ukr-mova-naumchuk-ch1/' },
+  { cover: cUkrMovaNaumchukCh2, subject: 'Українська мова', author: 'Наумчук 2 частина', type: 'ГДЗ', href: '/2-klas/gdz-ukr-mova-naumchuk-ch2/' },
+  { cover: cUkrMovaOstapenkoCh1, subject: 'Українська мова', author: 'Остапенко 1 частина', type: 'ГДЗ', href: '/2-klas/gdz-ukr-mova-ostapenko-ch1/' },
+  { cover: cUkrMovaOstapenkoCh2, subject: 'Українська мова', author: 'Остапенко 2 частина', type: 'ГДЗ', href: '/2-klas/gdz-ukr-mova-ostapenko-ch2/' },
 ];
 
 const subjects = Array.from(new Set(books.map(b => b.subject)));

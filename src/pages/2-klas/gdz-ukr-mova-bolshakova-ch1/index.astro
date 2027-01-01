@@ -1,0 +1,28 @@
+---
+import EditionBookPage from '~/components/EditionBookPage.astro';
+import cover from '../../../assets/images/covers/2-ukr-mova-bolshakova-ch1-2025-gdz.webp';
+import { meta, sections, exercisesCount } from '~/data/bolshakova-ukr-mova-2-ch1';
+
+// Видання 2025. Дані й картинки — scripts/gdz/gen_2klas_2025.py.
+---
+
+<EditionBookPage
+  title="ГДЗ українська мова 2 клас — Большакова 1 частина 2025"
+  description="Повне ГДЗ до підручника «Українська мова та читання, 2 клас» (частина 1) Інни Большакової, видання 2025 року. Мова і мовлення, звуки і букви, будова слова, читання з розумінням — відповіді до кожної вправи на кожній сторінці, з поясненнями."
+  subject="Українська мова"
+  author={meta.author}
+  year={meta.year}
+  publisher={meta.publisher}
+  city={meta.city}
+  program={meta.program}
+  grif={meta.grif}
+  updatedAt={meta.updatedAt}
+  cover={cover}
+  base="/images/2-klas/gdz-ukr-mova-bolshakova-ch1/2025"
+  sections={sections}
+  count={exercisesCount}
+  countLabel="Вправ"
+  paged
+  next={{ href: '/2-klas/gdz-ukr-mova-bolshakova-ch2/', label: '2 частина →' }}
+  klas={2}
+/>

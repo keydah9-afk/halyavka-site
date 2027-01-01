@@ -34,6 +34,7 @@
 | `gen_po_vpravah.py` (`--copy`) | `файлы/peredelat zmist/<книга>/зміст за номерами.html` + `фото-вправи/` | `src/data/*-vpr.ts` — 10 книг «кнопка = вправа», id = `сторінка-номер` (проп `paged`) |
 | `gen_fizyka_nove.py` (`--copy`) | `файлы/NOVE/<книга>/зміст.html` + `фото/` | фізика 7–11 Бар'яхтар/Засєкіна, `ister-matematyka-11.ts` |
 | `gen_himiya.py` (`--copy`) | `файлы/**/хімія <N> клас <автор>/зміст.html` + `фото/` | `{grygorovych,yaroshenko,savchyn}-himiya-<N>.ts` — 11 книг; 8 Григорович не тут |
+| `gen_2klas_2025.py` (`--copy`) | `файлы/**/<предмет> 2 клас <автор>/зміст.html` + `фото/` | `<автор>-{matematyka,ukr-mova}-2[-chN].ts` — 14 сторінок, видання 2025 |
 
 Шляхи до зміста і до `public` зашиті константами вгорі кожного скрипта.
 Запуск: `python3 scripts/gdz/gen_geom8.py` — скрипт друкує звірку і перезаписує data-файл.
